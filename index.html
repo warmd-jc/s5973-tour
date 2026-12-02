@@ -1,46 +1,256 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="theme-color" content="#203b40"><title>S5973 · Optical front end</title><style>:root{--ink:#1d2024;--muted:#535e66;--hair:#d7dce0;--paper:#fff;--stage:#171b1e;--analog:#096d60;--digital:#245d9e;--gold:#90611b;--ease:cubic-bezier(.22,.71,.19,1);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",Arial,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}html{scroll-behavior:smooth}button,input{font:inherit}button,a{touch-action:manipulation}button{background:none;border:0;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,.viz:focus-visible,input:focus-visible{outline:3px solid #3288e0;outline-offset:3px}button:active{translate:0 1px}button[hidden],section[hidden],div[hidden]{display:none!important}a{color:inherit;text-decoration:none}.inner{max-width:1360px;width:90%;margin-inline:auto}.icon{display:inline-block;width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.mast{background:#fff}.mastin{height:60px;display:flex;align-items:center;justify-content:space-between}.identity{display:flex;align-items:center;gap:10px;font-weight:650;font-size:16px}.identity .icon{width:30px;height:27px;stroke-width:2;color:var(--analog)}.mast nav{display:flex;align-items:center;gap:5px}.mast nav button,.switch button{border-radius:24px;padding:7px 15px;font-size:14px;color:#4a525b;transition:background .2s,color .2s}.mast nav button[aria-pressed=true],.switch button[aria-pressed=true]{background:#eaf0ee;color:#154e42;font-weight:630}
-.studio{background:var(--stage);color:#fff;overflow:hidden}.scene{position:relative;display:grid;grid-template-columns:30% 70%;height:clamp(400px,54vh,560px);isolation:isolate}.copy{align-self:center;padding:0 0 20px;z-index:3;pointer-events:none}.copy button{pointer-events:auto}.serial{display:flex;align-items:center;gap:10px;color:#bdcbc7;font:600 12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}.smallrule{width:23px;height:2px;background:var(--shot,#96e8c6);display:inline-block}.serial.dark{color:#51645e}.serial.dark .smallrule{background:#297766}.copy h1{font-size:52px;line-height:1.13;font-weight:660;margin:15px 0 14px;word-break:keep-all}.copy h1 span{display:block}.copy h1 span.part{font:620 21px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--shot,#a3eed0);margin-bottom:4px}.copy h1.overview span.part{font-family:inherit;font-weight:620;font-size:68px;color:white;line-height:1.03;margin-bottom:5px}.copy h1.overview{font-size:39px}.copy p{color:#d1d6d7;max-width:310px;font-size:17px;line-height:1.7}.lightcmd,.outline,.back{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;min-height:40px;border-radius:24px;padding:8px 16px;font-size:14px}.lightcmd{margin-top:20px;background:#f7f9f8;color:#17231f}.lightcmd:hover{background:#d8efe5}.lightcmd .icon{width:16px;height:16px}.viz{position:relative;align-self:stretch;min-width:0;touch-action:pan-y;cursor:grab;outline-offset:-5px!important}.viz.drag{cursor:grabbing}.viz canvas,.viz #fallback,.viz #wires,#labels{position:absolute;inset:0;width:100%;height:100%}.viz canvas{opacity:0;transition:opacity .35s;pointer-events:none}.viz.ready canvas{opacity:1}.viz #fallback{object-fit:contain;transition:opacity .24s}.viz.ready #fallback{opacity:0}#wires,#labels{pointer-events:none}.spot{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid #ffffff80;color:#fff;background:#202728ed;border-radius:18px;min-height:27px;padding:2px 9px;font:640 12px/1.3 ui-monospace,Menlo,monospace;white-space:nowrap}.spot:before{content:"";position:absolute;inset:-5px}.spot[aria-pressed=true]{background:#eff9f4;color:#182b23;border-color:white}.scenefoot{position:absolute;pointer-events:none;left:0;right:0;bottom:13px;display:flex;align-items:center;justify-content:space-between;color:#b3bebd;font-size:11px}.tools{pointer-events:auto;display:flex;gap:7px}.tools button,.decplay{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#2e3538;color:#fff}.tools button:hover{background:#414b4e}.tools .icon,.decplay .icon{width:16px;height:16px}
-.railwrap{border-bottom:1px solid var(--hair);background:#f5f6f6}.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}.rail button{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 3px;min-height:72px;color:#62696f;transition:color .25s}.rail button[aria-pressed=true]{color:#162c24}.rail button[aria-pressed=true] .icon{color:#00755a}.rail button .icon{width:21px;height:21px}.rail button span{display:grid;text-align:left;font-size:14px;font-weight:630}.rail small{color:#64726c;font:10px/1.5 ui-monospace,Menlo,monospace}.track{position:absolute;bottom:-1px;left:0;width:20%;height:3px;background:var(--analog);pointer-events:none;transition:transform .44s var(--ease)}.detail,.plotgrid{display:grid;grid-template-columns:.9fr 1.35fr;gap:6%;align-items:center}.detail{padding-block:30px 34px;min-height:210px}.detail h2,.plotbar h2{font-size:27px;line-height:1.3;margin:7px 0 10px}.detail .dtleft>p:last-child,.plotgrid aside>p:not(.serial),.resulthead>p:last-child{font-size:16px;color:var(--muted);line-height:1.7}.road{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--hair)}.road button{text-align:left;padding:13px 5px;display:flex;align-items:center;gap:11px;min-width:0}.road button+button{border-left:1px solid var(--hair);padding-left:18px}.road .icon{width:22px;height:22px;color:var(--analog)}.road .dig .icon{color:var(--digital)}.road b,.road small{display:block}.road b{font-size:15px}.road small{font:12px/1.6 ui-monospace,Menlo,monospace;color:var(--muted)}.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:ui-monospace,Menlo,monospace;font-size:14px}.chain b{color:var(--analog)}.chain .icon{width:13px;color:#7d8e88}.relation{font-size:21px;font-weight:620;margin-top:9px}.fine{font-size:14px;color:var(--muted);margin-top:5px}.bits{display:flex;gap:4px;margin:10px 0 9px;max-width:578px}.bit{flex:1;min-width:0;text-align:center;background:#e2eaf5;color:#244f87;border-radius:4px;font:620 17px/2 ui-monospace,Menlo,monospace;transition:transform .4s var(--ease),opacity .36s,background .36s}.bit.pad{background:#eceeed;color:#606965}.bit.cut{margin-left:4px}.bits[data-p="1"] .pad,.bits[data-p="2"] .pad,.bits[data-p="3"] .pad{opacity:.29;transform:scale(.82)}.bits[data-p="1"] .dat{background:#25578b;color:white;transform:translateY(-2px)}.dechead,.decnav,.sampletop,.plotbar{display:flex;align-items:center;justify-content:space-between;gap:10px}.dechead strong{font:650 26px/1.2 ui-monospace,Menlo,monospace;color:var(--digital)}.dechead small{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}.decnav{justify-content:flex-start;gap:5px;margin-top:9px}.decnav button:not(.decplay){padding:5px 8px;font-size:13px;border-radius:16px}.decnav [aria-pressed=true]{color:#18497e;background:#e7edf6}.decplay{width:31px;height:31px;background:#245d9e;margin-left:auto}
-.resulthead{padding-block:34px 24px}.resulthead h1{font-size:42px;line-height:1.25;margin:8px 0}.plotband{background:#f5f6f6}.plotgrid{grid-template-columns:1.7fr 1fr;padding-block:28px 36px}.plotblock{min-width:0}.plotbar h2{margin:0;font-size:23px}.switch{display:flex;background:#fff;border-radius:30px;padding:3px}.switch button{font-size:13px;padding:5px 13px}.plotblock svg{width:100%;height:auto;display:block;margin-top:12px;touch-action:pan-y}.plotblock svg [data-i]{cursor:pointer}.sampletop{font-size:13px;color:var(--muted)}.sampletop output{font:600 14px ui-monospace,Menlo,monospace;color:var(--ink)}#sample{accent-color:#066f5c;width:100%;margin:12px 0 0}.plotgrid aside h3{font-size:21px;margin:0 0 8px}#stat{font-size:44px;font-weight:650;color:var(--analog);line-height:1.35}.outline{border:1px solid #b4c4bc;background:transparent;color:var(--analog);margin-top:15px}.back{color:var(--digital);margin-top:10px;font-size:13px}.footer{font-size:12px;color:#677078;display:flex;justify-content:space-between;border-top:1px solid var(--hair);padding-block:12px 20px;gap:15px}
-@media(min-width:1450px){.scene{height:555px}.copy h1{font-size:60px}.copy h1.overview{font-size:46px}.copy h1.overview span.part{font-size:78px}.detail{padding-block:35px 42px}}
-@media(max-width:950px){.inner{width:93%}.scene{grid-template-columns:32% 68%}.copy h1{font-size:38px}.copy h1.overview{font-size:30px}.copy h1.overview span.part{font-size:52px}.copy p{font-size:15px}.serial{font-size:10px}.detail{gap:4%}.rail button{gap:5px}}
-@media(max-width:650px){.inner{width:calc(100% - 32px)}.mastin{height:48px}.identity{font-size:14px;gap:6px}.identity .icon{width:23px}.mast nav{gap:0}.mast nav button{font-size:13px;padding:5px 11px}.scene{display:flex;flex-direction:column;height:auto;padding-top:20px}.copy{width:100%;padding:0;align-self:stretch;position:relative}.copy .serial{font-size:10px}.copy h1,.copy h1.overview{font-size:31px;margin:5px 0 4px}.copy h1 span,.copy h1.overview span.part{display:inline}.copy h1 span.part,.copy h1.overview span.part{font-size:25px;margin:0 7px 0 0}.copy p{font-size:14px;line-height:1.55;max-width:100%}.lightcmd{font-size:12px;min-height:31px;padding:5px 11px;margin-top:9px}.viz{width:100%;height:245px;flex:none;align-self:stretch}.scenefoot{position:static;padding:0 0 9px;height:32px;font-size:10px}.tools button{width:31px;height:31px}.spot{font-size:11px;min-height:22px;padding:2px 6px}.rail{width:100%}.rail button{min-height:67px;flex-direction:column;gap:4px;padding:8px 0}.rail button .icon{height:17px;width:17px}.rail button span{font-size:12px;text-align:center}.rail small{display:none}.detail,.plotgrid{display:block}.detail{padding-block:18px 23px;min-height:0}.detail h2{font-size:23px;margin:3px 0 6px}.detail .dtleft>p:last-child,.plotgrid aside>p:not(.serial),.resulthead>p:last-child{font-size:14px}.dtright{margin-top:12px}.relation{font-size:17px}.fine{font-size:13px}.road button+button{padding-left:10px}.road b{font-size:13px}.road small{font-size:10px}.road button{gap:7px}.bit{font-size:13px}.bits{gap:2px}.bit.cut{margin-left:1px}.dechead strong{font-size:21px}.resulthead{padding-block:22px 16px}.resulthead h1{font-size:29px}.plotgrid{padding-block:20px}.plotbar h2{font-size:19px}.plotgrid aside{border-top:1px solid var(--hair);margin-top:13px;padding-top:14px}#stat{font-size:34px}.footer{font-size:10px}.stagecopy{max-width:100%}}
-@media(max-width:370px){.inner{width:calc(100% - 24px)}.viz{height:214px}.copy h1,.copy h1.overview{font-size:27px}.rail{width:100%}.rail button span{font-size:11px}.rail button{min-height:58px}.plotbar h2{font-size:16px}.serial{font-size:10px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
-.viz[data-closeup=true] canvas,.viz[data-closeup=true] #wires,.viz[data-closeup=true] #fallback{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 97%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 97%,transparent)}.interfaceNote{border-top:1px solid var(--hair);padding-top:7px;margin-top:8px}.chain+.road{margin-top:10px}
-@media(max-width:650px){.copy{min-height:141px}.viz[data-closeup=true] canvas,.viz[data-closeup=true] #wires,.viz[data-closeup=true] #fallback{mask-image:linear-gradient(0deg,transparent,#000 5%,#000 94%,transparent);-webkit-mask-image:linear-gradient(0deg,transparent,#000 5%,#000 94%,transparent)}}
-.spot.minor{background:#1e2529ed;color:#eef2ee;font-family:inherit;font-size:11px;pointer-events:none;line-height:1.6;min-height:0}
-:root{--ink:#172e34;--muted:#4e6269;--stage:#203b40;--analog:#096a62;--digital:#354f91;--gold:#956325;--hair:#d4dfdc}
-body{background:#fcfdfa}.mast{background:#fcfdfa}.mastin{gap:8px}.mast nav{margin-left:auto}.identity{color:#193d40}.identity .icon{color:#18796c}
-.studio{background:#203b40;transition:background .5s ease}.studio[data-tone=D1]{background:#423936}.studio[data-tone=U1]{background:#1f4242}.studio[data-tone=J3]{background:#253f4a}.studio[data-tone=J4]{background:#303b51}
-.railwrap{background:#e2ece7;padding-block:7px;border-color:#cbdad5}.rail{border-radius:22px;isolation:isolate}.rail button{position:relative;z-index:1;min-height:61px;color:#435c58}.rail button[aria-pressed=true]{color:#16392f}.rail .track{height:100%;top:0;bottom:auto;border-radius:20px;background-color:#f4fbf7;border:1px solid #ffffffd9;box-shadow:inset 0 1px 0 white,0 1px 4px #24453b1a;z-index:0}.studio[data-tone=J4]+.railwrap{background:#e7eaf4}.studio[data-tone=J4]+.railwrap .track{background:#f7f8ff}.studio[data-tone=D1]+.railwrap{background:#ede9dd}
-.lightcmd,.tools button,.spot,.language{border:1px solid #ffffff8c;box-shadow:inset 0 1px 0 #ffffff6e,0 1px 4px #0d26241a}
-.lightcmd{background:#f1f9f5;color:#102e29}.tools button{background:#314e50}.spot{background:#263e41ed;color:#fff}.spot[aria-pressed=true]{background:#ebf9f0;color:#163b31}.language{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:39px;padding:0 10px;border-radius:22px;color:#23494b;background:#e5eeea;border-color:#b7ccc4;white-space:nowrap;font:650 12px system-ui}.language svg{width:16px;height:16px}.language select{cursor:pointer;position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}.language:focus-within{outline:2px solid #207692;outline-offset:2px}
-@supports ((-webkit-backdrop-filter:blur(10px)) or (backdrop-filter:blur(10px))){
- .lightcmd,.tools button,.spot,.language,.rail .track{backdrop-filter:blur(10px) saturate(1.22);-webkit-backdrop-filter:blur(10px) saturate(1.22)}
- .lightcmd{background:linear-gradient(160deg,#fffffff0,#d6eae5ce)}.tools button{background:linear-gradient(148deg,#70898d66,#253f48ba)}
- .spot{background:linear-gradient(145deg,#335354eb,#213739cb)}.spot[aria-pressed=true]{background:linear-gradient(160deg,#fffffff5,#d9eee4ed)}
- .language{background:linear-gradient(135deg,#fbfffdd9,#d6e6e2c7)}.rail .track{background:linear-gradient(165deg,#fffffff5,#e4f3eac9)}
-}
-.detail{background:#fcfdfa}.plotband{background:#eef3f1}.resulthead{background:#fcfdfa}.plotgrid aside{border-left:2px solid #c7dace;padding-left:22px}.plotgrid aside #stat{color:#165d59}.copy h1{overflow-wrap:normal;word-break:normal;hyphens:none}.copy h1.overview{font-size:36px}.copy h1:not(.overview){font-size:40px}.copy p{font-size:16px}.studio .serial{color:#d1ddd7}.scenefoot{color:#d3dfdb}.scenefoot .tools button{min-width:42px;min-height:42px}
-@media(max-width:950px){.copy h1:not(.overview){font-size:34px}.copy h1.overview{font-size:29px}}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff"><link rel="icon" href="data:,"><title>S5973 · Optical front end</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",Arial,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
+  --sheet:#fff; --paper:#fff; --ink:#1d1d1f; --muted:#51585c; --quiet:#6e767a; --surface:#f5f5f7; --hair:rgba(29,29,31,.10);
+  --analog:#086b66; --digital:#245d9e; --gold:#8a5517;
+  --stage:#292e31; --track-radius:20px; --panel-radius:16px; --bit-radius:7px; --pill:999px;
+  --lift:0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(15,35,30,.07),inset 0 1px 0 #fff;
+  --ease:cubic-bezier(.22,.71,.19,1); --tracking:0; --mast-height:60px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+html{scroll-behavior:smooth}
+button,input{font:inherit}
+button,a{touch-action:manipulation}
+button{background:none;border:0;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,.viz:focus-visible,input:focus-visible{outline:3px solid #3288e0;outline-offset:3px}
+button[hidden],section[hidden],div[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+.inner{max-width:1360px;width:90%;margin-inline:auto}
+.icon{display:inline-block;width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.mastin{display:flex;align-items:center;justify-content:space-between}
+.identity{display:flex;align-items:center;gap:10px;font-weight:650;font-size:16px}
+.identity .icon{width:30px;height:27px;stroke-width:2}
+.mast nav{display:flex;align-items:center;gap:5px}
+.mast nav button{border-radius:24px;padding:7px 15px;font-size:14px;color:#4a525b}
+.switch button{border-radius:24px;color:#4a525b;transition:background .2s,color .2s}
+.mast nav button[aria-pressed=true]{color:#154e42;font-weight:630}
+.switch button[aria-pressed=true]{background:#eaf0ee;color:#154e42;font-weight:630}
+.studio{color:#fff;overflow:hidden}
+.scene{position:relative;display:grid;isolation:isolate}
+.copy{align-self:center;z-index:3;pointer-events:none}
+.copy button{pointer-events:auto}
+.serial{display:flex;align-items:center;gap:10px;color:#bdcbc7;font:600 12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+.smallrule{width:23px;height:2px;background:var(--shot,#96e8c6);display:inline-block}
+.serial.dark{color:#51645e}
+.serial.dark .smallrule{background:#297766}
+.copy h1 span{display:block}
+.copy h1.overview span.part{font-family:inherit;font-weight:620;font-size:68px;line-height:1.03}
+.lightcmd{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:24px;padding:8px 16px;font-size:14px}
+.outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;min-height:40px;border-radius:24px;padding:8px 16px;font-size:14px}
+.back{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;min-height:40px;border-radius:24px;padding:8px 16px}
+.lightcmd:hover{background:#d8efe5}
+.lightcmd .icon{width:16px;height:16px}
+.viz{position:relative;align-self:stretch;min-width:0;touch-action:pan-y;cursor:grab;outline-offset:-5px!important}
+.viz.drag{cursor:grabbing}
+.viz canvas,.viz #fallback,.viz #wires,#labels{position:absolute;inset:0;width:100%;height:100%}
+.viz canvas{opacity:0;transition:opacity .35s;pointer-events:none}
+.viz.ready canvas{opacity:1}
+.viz #fallback{object-fit:contain;transition:opacity .24s}
+.viz.ready #fallback{opacity:0}
+#wires,#labels{pointer-events:none}
+.spot{position:absolute;left:0;top:0;pointer-events:auto;border-radius:18px;min-height:27px;padding:2px 9px;font:640 12px/1.3 ui-monospace,Menlo,monospace;white-space:nowrap}
+.spot:before{content:"";position:absolute;inset:-5px}
+.scenefoot{position:absolute;pointer-events:none;left:0;right:0;bottom:13px;display:flex;align-items:center;justify-content:space-between}
+.tools{pointer-events:auto;display:flex;gap:7px}
+.tools button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff}
+.decplay{display:grid;place-items:center;border-radius:50%;color:#fff}
+.tools button:hover{background:#414b4e}
+.tools .icon,.decplay .icon{width:16px;height:16px}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.rail button{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 3px;transition:color .25s}
+.rail button[aria-pressed=true] .icon{color:#00755a}
+.rail button .icon{width:21px;height:21px}
+.rail button span{display:grid;text-align:left;font-size:14px;font-weight:630}
+.rail small{color:#64726c;font:10px/1.5 ui-monospace,Menlo,monospace}
+.track{position:absolute;bottom:-1px;left:0;width:20%;height:3px;background:var(--analog);pointer-events:none;transition:transform .44s var(--ease)}
+.detail{display:grid;grid-template-columns:.9fr 1.35fr;gap:6%;align-items:center}
+.plotgrid{display:grid;gap:6%;align-items:center}
+.detail{padding-block:30px 34px;min-height:210px}
+.detail h2{font-size:27px;line-height:1.3;margin:7px 0 10px}
+.plotbar h2{line-height:1.3}
+.detail .dtleft>p:last-child,.plotgrid aside>p:not(.serial){font-size:16px;color:var(--muted);line-height:1.7}
+.resulthead>p:last-child{font-size:16px;line-height:1.7}
+.road{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--hair)}
+.road button{text-align:left;padding:13px 5px;display:flex;align-items:center;gap:11px;min-width:0}
+.road button+button{border-left:1px solid var(--hair);padding-left:18px}
+.road .icon{width:22px;height:22px;color:var(--analog)}
+.road .dig .icon{color:var(--digital)}
+.road b,.road small{display:block}
+.road b{font-size:15px}
+.road small{font:12px/1.6 ui-monospace,Menlo,monospace;color:var(--muted)}
+.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.chain b{color:var(--analog)}
+.chain .icon{width:13px;color:#7d8e88}
+.relation{font-size:21px;font-weight:620;margin-top:9px}
+.fine{font-size:14px;color:var(--muted);margin-top:5px}
+.bits{display:flex;gap:4px;margin:10px 0 9px;max-width:578px}
+.bit{flex:1;min-width:0;text-align:center;background:#e2eaf5;color:#244f87;font:620 17px/2 ui-monospace,Menlo,monospace;transition:transform .4s var(--ease),opacity .36s,background .36s}
+.bit.pad{background:#eceeed;color:#606965}
+.bit.cut{margin-left:4px}
+.bits[data-p="1"] .pad,.bits[data-p="2"] .pad,.bits[data-p="3"] .pad{opacity:.29;transform:scale(.82)}
+.bits[data-p="1"] .dat{background:#25578b;color:white;transform:translateY(-2px)}
+.dechead,.sampletop,.plotbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.decnav{display:flex;align-items:center}
+.dechead strong{font:650 26px/1.2 ui-monospace,Menlo,monospace;color:var(--digital)}
+.dechead small{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.decnav{justify-content:flex-start;gap:5px;margin-top:9px}
+.decnav button:not(.decplay){padding:5px 8px;font-size:13px;border-radius:16px}
+.decnav [aria-pressed=true]{color:#18497e;background:#e7edf6}
+.decplay{width:31px;height:31px;background:#245d9e;margin-left:auto}
+.resulthead{padding-block:34px 24px}
+.resulthead h1{font-size:42px;line-height:1.25;margin:8px 0}
+.plotgrid{grid-template-columns:1.7fr 1fr;padding-block:28px 36px}
+.plotblock{min-width:0}
+.plotbar h2{margin:0;font-size:23px}
+.switch{display:flex;background:#fff;border-radius:30px;padding:3px}
+.switch button{font-size:13px;padding:5px 13px}
+.plotblock svg{width:100%;height:auto;display:block;margin-top:12px;touch-action:pan-y}
+.plotblock svg [data-i]{cursor:pointer}
+.sampletop{font-size:13px;color:var(--muted)}
+.sampletop output{font:600 14px ui-monospace,Menlo,monospace;color:var(--ink)}
+#sample{accent-color:#066f5c;margin:12px 0 0}
+.plotgrid aside h3{font-size:21px;margin:0 0 8px}
+#stat{font-size:44px;font-weight:650;color:var(--analog);line-height:1.35}
+.outline{border:1px solid #b4c4bc;background:transparent;color:var(--analog);margin-top:15px}
+.back{color:var(--digital);margin-top:10px;font-size:13px}
+.footer{font-size:12px;display:flex;justify-content:space-between;border-top:1px solid var(--hair);padding-block:12px 20px;gap:15px}
+@media(min-width:1450px){
+.copy h1.overview span.part{font-size:78px}
+.detail{padding-block:35px 42px}}
+@media(max-width:950px){
+.inner{width:93%}
+.copy h1.overview span.part{font-size:52px}
+.serial{font-size:10px}
+.detail{gap:4%}
+.rail button{gap:5px}}
 @media(max-width:650px){
- .mastin{min-height:54px;gap:4px}.mast nav{gap:0}.mast nav button{font-size:13px;min-height:41px;padding:4px 9px}.identity{gap:5px;font-size:14px}.language{min-height:37px;padding:0 8px}.language:before{content:"";position:absolute;inset:-4px}.language select{height:44px;top:-3px}.inner{width:calc(100% - 28px)}
- .scene{padding-top:16px}.copy{min-height:145px}.copy h1:not(.overview),.copy h1.overview{font-size:28px;line-height:1.22}.copy h1:not(.overview) span.part{display:block;font-size:15px;margin-bottom:2px}.copy h1.overview span.part{font-size:27px}.copy p{font-size:15px;line-height:1.45}.lightcmd{min-height:38px;font-size:13px}.scenefoot{height:43px;padding-bottom:5px;font-size:10px}.scenefoot .tools button{width:40px;height:40px;min-height:40px;min-width:40px}
- .railwrap{padding:6px 0}.rail{width:calc(100% - 12px)}.rail button{min-height:54px;padding:5px 1px}.rail button span{font-size:12px}.track,.rail .track{border-radius:17px}.dtleft .serial{font-size:10px}.road small{font-size:11px}.plotgrid aside{border-left:none;padding-left:0}.back,.outline,.decnav button,.switch button{min-height:40px}
- .spot:before{inset:-10px -7px}.plotbar{align-items:flex-start}.plotbar h2{max-width:60%;line-height:1.22}.switch button{padding:4px 8px}.detail{padding-block:18px 24px}.viz{height:235px;min-height:200px}.decnav{gap:2px}.decnav button:not(.decplay){padding-inline:6px}.footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.identity .icon{width:23px}
+.scene{display:flex;flex-direction:column}
+.copy{width:100%;align-self:stretch;position:relative}
+.copy .serial{font-size:10px}
+.copy h1 span{display:inline}
+.copy h1 span.part{font-size:25px;margin:0 7px 0 0}
+.copy h1.overview span.part{margin:0 7px 0 0}
+.lightcmd{padding:5px 11px}
+.viz{width:100%;flex:none;align-self:stretch}
+.scenefoot{position:static;padding:0 0 9px}
+.tools button{width:31px;height:31px}
+.spot{font-size:11px;min-height:22px;padding:2px 6px}
+.rail button{flex-direction:column;gap:4px}
+.rail button span{text-align:center}
+.rail small{display:none}
+.detail,.plotgrid{display:block}
+.detail{min-height:0}
+.detail h2{font-size:23px;margin:3px 0 6px}
+.detail .dtleft>p:last-child,.plotgrid aside>p:not(.serial),.resulthead>p:last-child{font-size:14px}
+.dtright{margin-top:12px}
+.relation{font-size:17px}
+.fine{font-size:13px}
+.road button+button{padding-left:10px}
+.road b{font-size:13px}
+.road button{gap:7px}
+.bit{font-size:13px}
+.bits{gap:2px}
+.bit.cut{margin-left:1px}
+.dechead strong{font-size:21px}
+.resulthead{padding-block:22px 16px}
+.resulthead h1{font-size:29px}
+.plotgrid{padding-block:20px}
+.plotbar h2{font-size:19px}
+.plotgrid aside{border-top:1px solid var(--hair);margin-top:13px;padding-top:14px}
+#stat{font-size:34px}
+.footer{font-size:10px}
+.stagecopy{max-width:100%}}
+@media(max-width:370px){
+.inner{width:calc(100% - 24px)}
+.viz{height:214px}
+.rail{width:100%}
+.rail button span{font-size:11px}
+.plotbar h2{font-size:16px}
+.serial{font-size:10px}}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+.interfaceNote{border-top:1px solid var(--hair);padding-top:7px;margin-top:8px}
+.chain+.road{margin-top:10px}
+.spot.minor{color:#eef2ee;font-family:inherit;font-size:11px;pointer-events:none;line-height:1.6;min-height:0}
+.mastin{gap:8px}
+.mast nav{margin-left:auto}
+.identity .icon{color:#18796c}
+.railwrap{padding-block:7px}
+.rail{border-radius:22px;isolation:isolate}
+.rail button{position:relative;z-index:1;color:#435c58}
+.rail button[aria-pressed=true]{color:#16392f}
+.rail .track{height:100%;top:0;bottom:auto;background-color:#f4fbf7;z-index:0}
+.lightcmd,.tools button,.language{border:1px solid #ffffff8c;box-shadow:inset 0 1px 0 #ffffff6e,0 1px 4px #0d26241a}
+.lightcmd{background:#f1f9f5;color:#102e29}
+.tools button{background:#314e50}
+.language{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:39px;padding:0 10px;border-radius:22px;color:#23494b;background:#e5eeea;border-color:#b7ccc4;white-space:nowrap;font:650 12px system-ui}
+.language svg{width:16px;height:16px}
+.language select{cursor:pointer;position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.language:focus-within{outline:2px solid #207692;outline-offset:2px}
+@supports ((-webkit-backdrop-filter:blur(10px)) or (backdrop-filter:blur(10px))){
+.lightcmd,.tools button,.language,.rail .track{backdrop-filter:blur(10px) saturate(1.22);-webkit-backdrop-filter:blur(10px) saturate(1.22)}
+.lightcmd{background:linear-gradient(160deg,#fffffff0,#d6eae5ce)}
+.tools button{background:linear-gradient(148deg,#70898d66,#253f48ba)}
+.language{background:linear-gradient(135deg,#fbfffdd9,#d6e6e2c7)}
 }
-@media(max-width:360px){.identity{font-size:12px}.mast nav button{font-size:12px;padding:4px 7px}.viz{height:206px}.copy h1.overview,.copy h1:not(.overview){font-size:24px}.rail button span{font-size:11px}.scenefoot{font-size:9px}.road button{gap:3px}.road button+button{padding-left:7px}.road small{font-size:10px}.copy{min-height:142px}}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.lightcmd,.spot[aria-pressed=true],.language,.rail .track{background:#f1f8f4!important;color:#17352c!important}.tools button,.spot{background:#263939!important;color:white!important}.lightcmd,.spot,.tools button,.rail .track,.language{backdrop-filter:none;-webkit-backdrop-filter:none}}
-.mast{position:relative;z-index:12}
+.plotgrid aside{border-left:2px solid #c7dace;padding-left:22px}
+.plotgrid aside #stat{color:#165d59}
+.copy h1{overflow-wrap:normal;word-break:normal;hyphens:none}
+.copy p{font-size:16px}
+.studio .serial{color:#d1ddd7}
+.scenefoot .tools button{min-width:42px;min-height:42px}
+@media(max-width:650px){
+.mastin{min-height:54px;gap:4px}
+.mast nav{gap:0}
+.mast nav button{font-size:13px;min-height:41px;padding:4px 9px}
+.identity{gap:5px;font-size:14px}
+.language{min-height:37px;padding:0 8px}
+.language:before{content:"";position:absolute;inset:-4px}
+.language select{height:44px;top:-3px}
+.inner{width:calc(100% - 28px)}
+.copy h1:not(.overview) span.part{font-size:15px;margin-bottom:2px}
+.copy h1.overview span.part{font-size:27px}
+.lightcmd{font-size:13px}
+.scenefoot{padding-bottom:5px}
+.scenefoot .tools button{width:40px;height:40px;min-height:40px;min-width:40px}
+.rail{width:calc(100% - 12px)}
+.rail button{padding:5px 1px}
+.track{border-radius:17px}
+.dtleft .serial{font-size:10px}
+.road small{font-size:11px}
+.plotgrid aside{border-left:none;padding-left:0}
+.back,.outline,.decnav button,.switch button{min-height:40px}
+.spot:before{inset:-10px -7px}
+.plotbar{align-items:flex-start}
+.plotbar h2{max-width:60%;line-height:1.22}
+.switch button{padding:4px 8px}
+.detail{padding-block:18px 24px}
+.viz{min-height:200px}
+.decnav{gap:2px}
+.decnav button:not(.decplay){padding-inline:6px}
+.footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+.identity{font-size:12px}
+.mast nav button{font-size:12px;padding:4px 7px}
+.road button{gap:3px}
+.road button+button{padding-left:7px}
+.road small{font-size:10px}
+.copy{min-height:142px}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+.lightcmd{background:#f1f8f4!important;color:#17352c!important}
+.language,.rail .track{color:#17352c!important}
+.tools button{background:#263939!important;color:white!important}
+.lightcmd,.tools button,.rail .track,.language{backdrop-filter:none;-webkit-backdrop-filter:none}}
 .langctl{position:relative;flex:0 0 auto;color:#193d40;line-height:1.3;-webkit-tap-highlight-color:transparent}
-.langctl .language{height:44px;min-width:56px;transition:transform 160ms ease,box-shadow 180ms ease}
-.langctl .language:before{display:none}.langctl .language:focus:not(:focus-visible){outline:0}
+.langctl .language{height:44px;min-width:56px}
+.langctl .language:before{display:none}
+.langctl .language:focus:not(:focus-visible){outline:0}
 .langctl .language:focus-visible,#langMenu button:focus-visible{outline:2px solid #1d716b;outline-offset:2px}
 .langctl button:active{translate:none;transform:scale(.96)}
 .langctl .language[aria-expanded=true]{box-shadow:inset 0 1px 1px white,inset 0 0 0 1px #6b97938c}
 #langMenu{position:absolute;top:calc(100% + 7px);right:0;width:178px;padding:6px;
- border:1px solid #bbcfca;border-radius:18px;background:#f3f7f4;color:#183e3f;
+ border:1px solid #bbcfca;border-radius:18px;color:#183e3f;
  box-shadow:inset 0 1px 0 #fff,0 8px 25px #0f292e26;transform-origin:calc(100% - 27px) 0;
  z-index:20;isolation:isolate}
 #langMenu[data-state=open]{animation:langIn 220ms cubic-bezier(.18,.8,.26,1) both}
@@ -50,80 +260,219 @@ body{background:#fcfdfa}.mast{background:#fcfdfa}.mastin{gap:8px}.mast nav{margi
 #langMenu button .icon{width:16px;height:16px;opacity:0;color:#135c52;stroke-width:2.3}
 #langMenu button[aria-checked=true]{color:#164b43;background:#dcece5;font-weight:650}
 #langMenu button[aria-checked=true] .icon{opacity:1}
-@media(hover:hover){#langMenu button:not([aria-checked=true]):hover{background:#e6eeea}}
+@media(hover:hover){
+#langMenu button:not([aria-checked=true]):hover{background:#e6eeea}}
 @supports ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))){
- #langMenu{background:linear-gradient(153deg,#fffffff3,#eff5f0ea 56%,#e5efeaed);backdrop-filter:blur(16px) saturate(1.16);-webkit-backdrop-filter:blur(16px) saturate(1.16)}
+#langMenu{backdrop-filter:blur(16px) saturate(1.16);-webkit-backdrop-filter:blur(16px) saturate(1.16)}
 }
-@keyframes langIn{from{opacity:0;transform:translateY(-5px) scale(.935)}to{opacity:1;transform:none}}
-@keyframes langOut{to{opacity:0;transform:translateY(-3px) scale(.965)}}
-@media(prefers-reduced-motion:reduce){#langMenu,#langMenu button,.langctl .language{animation:none!important;transition:none!important}.langctl button:active{transform:none}}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#langMenu{background:#f6f9f7;backdrop-filter:none;-webkit-backdrop-filter:none}}
-.bench{--accent:#086b66;--tint:#eef5f2;padding:26px 0 50px;border-top:1px solid #c8d6d2;color:#182f36}
-.bench[data-part="D1"]{--accent:#8a5517;--tint:#faf5eb}.bench[data-part="J4"]{--accent:#275989;--tint:#eff4f9}
+@keyframes langIn{
+from{opacity:0;transform:translateY(-5px) scale(.935)}
+to{opacity:1;transform:none}}
+@keyframes langOut{
+to{opacity:0;transform:translateY(-3px) scale(.965)}}
+@media(prefers-reduced-motion:reduce){
+#langMenu,#langMenu button,.langctl .language{animation:none!important;transition:none!important}
+.langctl button:active{transform:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+#langMenu{backdrop-filter:none;-webkit-backdrop-filter:none}}
+.bench{--tint:#eef5f2;padding:26px 0 50px;border-top:1px solid #c8d6d2}
+.bench[data-part="D1"]{--tint:#faf5eb}
+.bench[data-part="J4"]{--tint:#eff4f9}
 .bench header,.bench .labline,.bench .readback{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.bench h2{font-size:24px;line-height:1.2;letter-spacing:0}.bench .index{font:600 12px/1.4 ui-monospace,monospace;color:var(--accent)}
-.bench .labtabs{display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid #cddad6;margin:10px 0 22px}
+.bench h2{font-size:24px;line-height:1.2}
+.bench .index{font:600 12px/1.4 ui-monospace,monospace;color:var(--accent)}
+.bench .labtabs{display:flex;gap:16px;border-bottom:1px solid #cddad6;margin:10px 0 22px}
 .labtabs button{min-height:44px;font-size:14px;font-weight:600;padding:3px 2px;border-bottom:2px solid transparent;color:#53636a}
 .labtabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
-.labgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:40px;align-items:center}
-.labplot{background:var(--tint);border-radius:6px;padding:18px 22px;min-width:0}.labplot .labline{font-size:12px;font-weight:650;color:var(--accent);margin-bottom:14px}
-.labcopy h3{font-size:22px;line-height:1.28;margin-bottom:8px}.labcopy p,.labplot p{font-size:15px;line-height:1.55}.labcopy .equation{margin:13px 0;color:var(--accent);font-size:18px;font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}
-.labcopy .boundary{color:#50626a;font-size:14px}.labplot figure{margin:0}.labplot svg{display:block;width:100%;max-height:210px}.labplot input{width:100%;accent-color:var(--accent);min-height:38px}
-.labplot .big{font-size:28px;font-weight:650;color:var(--accent);line-height:1.3}.labplot .readback,.labplot .railrow,.labplot .tableline{font-variant-numeric:tabular-nums}
+.labgrid{display:grid;gap:40px}
+.labplot{min-width:0}
+.labplot .labline{font-size:12px;font-weight:650;color:var(--accent);margin-bottom:14px}
+.labcopy h3{font-size:22px;line-height:1.28;margin-bottom:8px}
+.labcopy p,.labplot p{font-size:15px;line-height:1.55}
+.labcopy .equation{color:var(--accent);font-size:18px;font-variant-numeric:tabular-nums;font-weight:600}
+.labcopy .boundary{color:#50626a;font-size:14px}
+.labplot figure{margin:0}
+.labplot svg{display:block;width:100%;max-height:210px}
+.labplot input{width:100%;accent-color:var(--accent);min-height:38px}
+.labplot .big{font-size:28px;font-weight:650;color:var(--accent);line-height:1.3}
+.labplot .readback,.labplot .railrow,.labplot .tableline{font-variant-numeric:tabular-nums}
 .labplot .railrow,.labplot .tableline{display:grid;align-items:center;gap:12px;border-top:1px solid #c9d7d3;padding:9px 0;font-size:14px}
-.labplot .railrow{grid-template-columns:minmax(80px,.43fr) minmax(0,1fr)}.labplot .railrow b{color:var(--accent)}
-.labplot .tableline{grid-template-columns:48px minmax(30px,1fr) 58px}.labplot .meter{height:7px;background:#d9e3e1;position:relative}.labplot .fill{display:block;height:100%;background:#839494}.labplot .best .fill{background:var(--accent)}.labplot .best{font-weight:750;color:var(--accent)}.labplot .readback label{font-size:14px}
-@media(max-width:720px){.bench{padding:19px 0 30px}.bench h2{font-size:20px}.bench header{gap:4px}.labgrid{grid-template-columns:minmax(0,1fr);gap:16px}.labplot{padding:15px}.labcopy h3{font-size:19px}.labtabs button{font-size:13px}.bench .labtabs{gap:12px;margin-bottom:15px}}
-@media (prefers-reduced-motion:no-preference){.labgrid{animation:lab-in .22s ease-out}@keyframes lab-in{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
-:root{--sheet:#fff;--ink:#202729;--muted:#4d595c;--hair:#d9dfdf;--stage:#292e31}
-body,.mast,.detail,.resulthead{background:var(--sheet)}body{letter-spacing:0}.mast{border-bottom:1px solid #e8ebea}.identity{color:#233431}
-.studio,.studio[data-tone=overview]{background:#292e31}.studio[data-tone=D1]{background:#37312d}.studio[data-tone=U1]{background:#233938}.studio[data-tone=J3]{background:#26353c}.studio[data-tone=J4]{background:#303342}
-.scene{grid-template-columns:minmax(0,38%) minmax(0,62%);height:clamp(405px,52vh,515px)}.copy{padding:0 0 12px}.copy p{max-width:425px;line-height:1.52;color:#e1e8e5}
-.copy h1,.copy h1.overview,.copy h1:not(.overview){font-size:46px;font-weight:650;line-height:1.06;margin:12px 0}.copy h1 span.part,.copy h1.overview span.part{display:block;color:#c3d3cd;font:600 17px/1.4 ui-monospace,Menlo,monospace;margin-bottom:5px}.scene .serial{text-transform:uppercase;font-size:11px;color:#c3d1d0}
-.scenefoot{font-size:12px;color:#dae2df}.lightcmd{min-height:42px;margin-top:18px}.scene .tools button{background:#424c50}.spot:not([aria-pressed=true]){background:#283334e8}.mast nav button[aria-pressed=true]{background:#edf1ef}
-.railwrap,.studio[data-tone]+.railwrap{background:#f4f5f5;border-bottom:1px solid #dce1e0;padding:7px 0}.rail{max-width:860px}.rail button{min-height:54px}.rail .track,.studio[data-tone]+.railwrap .track{background:#fff;border:1px solid #d6ddda;box-shadow:0 1px 3px #1b27240f,inset 0 1px 0 #fff}
-.story{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:center;gap:7%;padding-block:42px 38px;max-width:1160px}.station{font:650 12px/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;color:#50716c;margin-bottom:8px}.story h2{font-size:34px;line-height:1.12;font-weight:640;text-wrap:balance;color:#20282b;margin-bottom:14px}.story .answer{font-size:17px;line-height:1.58;color:#465355}.steps{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;background:#f1f3f2;border-radius:28px;margin-bottom:12px}.steps button{padding:7px 13px;min-height:38px;border-radius:24px;color:#4e5b59;line-height:1.3;font-size:14px}.steps button[aria-pressed=true]{background:#fff;color:#125a50;font-weight:650;box-shadow:0 1px 3px #1e39311c}
-.evidence{min-width:0;margin:0;align-self:center}.evidence figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;border-top:1px solid var(--hair);padding-top:8px;font-size:13px;line-height:1.45;color:#5b6768}.evidence figcaption b{color:#324241;font-weight:600}.storysvg{display:block;width:100%;max-height:222px;overflow:visible}.storysvg text{fill:#253436;font:600 13px ui-monospace,Menlo,monospace}.storysvg .tick{font:12px system-ui;fill:#586668}.storysvg .white{fill:white;font:700 16px system-ui}.storysvg .axislabel{font:600 12px system-ui}.stroke{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2}.stroke.main{stroke:#287668}.stroke.secondary,.stroke.amp,.stroke.fit{stroke:#386c93}.stroke.fit,.stroke.guide{stroke-dasharray:4 3}.stroke.light{stroke:#af6b21;stroke-width:3}.stroke.thin,.stroke.dark,.stroke.axis,.stroke.guide{stroke:#63726f;stroke-width:1.2}.stroke.grid{stroke:#dce3e1;stroke-width:.8}.node{fill:#227767;stroke:white;stroke-width:1.1}.node.blue{fill:#3f719d}
-.records{padding:6px 2px 9px}.records img{display:block;width:100%;height:auto}.records small{display:block;font:600 12px/1.4 system-ui;color:#405457}.records small:last-child{text-align:center}
+.labplot .railrow{grid-template-columns:minmax(80px,.43fr) minmax(0,1fr)}
+.labplot .railrow b{color:var(--accent)}
+.labplot .tableline{grid-template-columns:48px minmax(30px,1fr) 58px}
+.labplot .meter{height:7px;background:#d9e3e1;position:relative}
+.labplot .fill{display:block;height:100%;background:#839494}
+.labplot .best .fill{background:var(--accent)}
+.labplot .best{font-weight:750;color:var(--accent)}
+.labplot .readback label{font-size:14px}
+@media(max-width:720px){
+.bench{padding:19px 0 30px}
+.bench h2{font-size:20px}
+.bench header{gap:4px}
+.labgrid{gap:16px}
+.labcopy h3{font-size:19px}
+.labtabs button{font-size:13px}
+.bench .labtabs{gap:12px;margin-bottom:15px}}
+@media (prefers-reduced-motion:no-preference){
+.labgrid{animation:lab-in .22s ease-out}@keyframes lab-in{
+from{opacity:.45;transform:translateY(4px)}
+to{opacity:1;transform:translateY(0)}}}
+body,.detail,.resulthead{background:var(--sheet)}
+.identity{color:#233431}
+.scene{grid-template-columns:minmax(0,38%) minmax(0,62%);height:clamp(405px,52vh,515px)}
+.copy{padding:0 0 12px}
+.copy p{max-width:425px;line-height:1.52;color:#e1e8e5}
+.copy h1,.copy h1.overview,.copy h1:not(.overview){font-size:46px;font-weight:650;line-height:1.06;margin:12px 0}
+.copy h1 span.part,.copy h1.overview span.part{display:block;color:#c3d3cd;font:600 17px/1.4 ui-monospace,Menlo,monospace;margin-bottom:5px}
+.scene .serial{text-transform:uppercase;font-size:11px;color:#c3d1d0}
+.scenefoot{font-size:12px;color:#dae2df}
+.lightcmd{min-height:42px;margin-top:18px}
+.scene .tools button{background:#424c50}
+.mast nav button[aria-pressed=true]{background:#edf1ef}
+.railwrap,.studio[data-tone]+.railwrap{border-bottom:1px solid #dce1e0;padding:7px 0}
+.rail{max-width:860px}
+.rail button{min-height:54px}
+.rail .track{border:1px solid #d6ddda}
+.studio[data-tone]+.railwrap .track{border:1px solid #d6ddda}
+.story{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:center;gap:7%;padding-block:42px 38px;max-width:1160px}
+.station{font:650 12px/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;color:#50716c;margin-bottom:8px}
+.story h2{font-size:34px;line-height:1.12;font-weight:640;text-wrap:balance;margin-bottom:14px}
+.story .answer{font-size:17px;line-height:1.58}
+.steps{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;background:#f1f3f2;border-radius:28px;margin-bottom:12px}
+.steps button{padding:7px 13px;border-radius:24px;color:#4e5b59;line-height:1.3;font-size:14px}
+.steps button[aria-pressed=true]{color:#125a50;font-weight:650}
+.evidence{min-width:0;margin:0;align-self:center}
+.evidence figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;border-top:1px solid var(--hair);padding-top:8px;font-size:13px;line-height:1.45}
+.evidence figcaption b{color:#324241;font-weight:600}
+.storysvg{display:block;width:100%;max-height:222px;overflow:visible}
+.storysvg text{fill:#253436;font:600 13px ui-monospace,Menlo,monospace}
+.storysvg .tick{font:12px system-ui;fill:#586668}
+.storysvg .white{fill:white;font:700 16px system-ui}
+.storysvg .axislabel{font:600 12px system-ui}
+.stroke{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2}
+.stroke.main{stroke:#287668}
+.stroke.secondary,.stroke.amp,.stroke.fit{stroke:#386c93}
+.stroke.fit,.stroke.guide{stroke-dasharray:4 3}
+.stroke.light{stroke:#af6b21;stroke-width:3}
+.stroke.thin,.stroke.dark,.stroke.axis,.stroke.guide{stroke:#63726f;stroke-width:1.2}
+.stroke.grid{stroke:#dce3e1;stroke-width:.8}
+.node{fill:#227767;stroke:white;stroke-width:1.1}
+.node.blue{fill:#3f719d}
+.records{padding:6px 2px 9px}
+.records img{display:block;width:100%;height:auto}
+.records small{display:block;font:600 12px/1.4 system-ui;color:#405457}
+.records small:last-child{text-align:center}
 .copy h1 .part:empty{display:none!important}
-.engineering{max-width:1160px;border-top:1px solid var(--hair);margin-bottom:24px}.engineering summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:58px;color:#334441;font-weight:610;font-size:16px}.engineering summary::-webkit-details-marker{display:none}.engineering summary:after{content:"+";font:400 23px/1.2 system-ui;color:#477168}.engineering[open] summary:after{content:"−"}.engineering .inner{width:100%}.engineering .bench{padding-bottom:10px}.footer{color:#546267}
-@media(min-width:701px){.identity,.mast nav,.language{font-size:15px}.lightcmd{font-size:15px}.rail button span{font-size:14px}.detail{min-height:175px}}
-@media(max-width:950px){.copy h1,.copy h1.overview,.copy h1:not(.overview){font-size:33px}.story{gap:4%}.story h2{font-size:28px}.story .answer{font-size:16px}}
-@media(max-width:650px){.scene{height:auto;padding-top:20px}.copy{min-height:0;padding:0}.copy h1,.copy h1.overview,.copy h1:not(.overview){font-size:29px;line-height:1.12;margin:6px 0 8px}.scene .serial{font-size:10px}.copy h1 span.part,.copy h1.overview span.part{display:inline;font:inherit;color:#d4e7dc;margin-right:7px}.copy h1:not(.overview) span.part{display:block;color:#c2d8ce;font:600 12px/1.4 ui-monospace,Menlo,monospace;margin:0 0 4px}.copy p{font-size:15px;line-height:1.47}.lightcmd{min-height:40px;margin-top:12px}.viz{height:216px}.scenefoot{font-size:10px}.railwrap,.studio[data-tone]+.railwrap{padding:4px 0}.rail button{min-height:49px}.rail button .icon{width:17px;height:17px}.rail button span{font-size:11.8px}.story{display:block;padding-block:22px 20px}.station{font-size:11px;margin-bottom:5px}.story h2{font-size:25px;margin:0 0 12px}.story .answer{font-size:15.5px;line-height:1.55}.steps button{min-height:40px;font-size:13px;padding-inline:12px}.evidence{margin-top:13px}.storysvg{max-height:185px}.evidence figcaption{font-size:12px}.engineering{margin-bottom:12px}.engineering summary{min-height:52px}.engineering summary:focus-visible{outline:2px solid #257bb3}.plotband{background:#f8f9f9}}
-@media(max-width:360px){.viz{height:190px}.copy h1,.copy h1.overview,.copy h1:not(.overview){font-size:25px}.story h2{font-size:23px}.story .answer{font-size:15px}.rail button span{font-size:11px}.steps button{padding-inline:10px}.scene .serial{font-size:9px}}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.rail .track,.steps button[aria-pressed=true]{background:#fff!important}.steps{background:#e8eeec}.language{background:#fafcfb!important}}
+.engineering{max-width:1160px;border-top:1px solid var(--hair);margin-bottom:24px}
+.engineering summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:58px;color:#334441;font-weight:610;font-size:16px}
+.engineering summary::-webkit-details-marker{display:none}
+.engineering .inner{width:100%}
+.engineering .bench{padding-bottom:10px}
+@media(min-width:701px){
+.identity,.mast nav,.language{font-size:15px}
+.lightcmd{font-size:15px}
+.rail button span{font-size:14px}
+.detail{min-height:175px}}
+@media(max-width:950px){
+.copy h1,.copy h1.overview,.copy h1:not(.overview){font-size:33px}
+.story{gap:4%}
+.story h2{font-size:28px}
+.story .answer{font-size:16px}}
+@media(max-width:650px){
+.scene{height:auto;padding-top:20px}
+.copy{min-height:0;padding:0}
+.copy h1,.copy h1.overview,.copy h1:not(.overview){font-size:29px;line-height:1.12;margin:6px 0 8px}
+.scene .serial{font-size:10px}
+.copy h1 span.part,.copy h1.overview span.part{display:inline;font:inherit;color:#d4e7dc;margin-right:7px}
+.copy h1:not(.overview) span.part{display:block;color:#c2d8ce;font:600 12px/1.4 ui-monospace,Menlo,monospace;margin:0 0 4px}
+.copy p{font-size:15px;line-height:1.47}
+.lightcmd{min-height:40px;margin-top:12px}
+.viz{height:216px}
+.scenefoot{font-size:10px}
+.railwrap,.studio[data-tone]+.railwrap{padding:4px 0}
+.rail button{min-height:49px}
+.rail button .icon{width:17px;height:17px}
+.rail button span{font-size:11.8px}
+.story{display:block}
+.station{font-size:11px;margin-bottom:5px}
+.story h2{font-size:25px;margin:0 0 12px}
+.steps button{font-size:13px;padding-inline:12px}
+.engineering{margin-bottom:12px}
+.engineering summary{min-height:52px}
+.engineering summary:focus-visible{outline:2px solid #257bb3}}
+@media(max-width:360px){
+.viz{height:190px}
+.copy h1,.copy h1.overview,.copy h1:not(.overview){font-size:25px}
+.story h2{font-size:23px}
+.story .answer{font-size:15px}
+.rail button span{font-size:11px}
+.steps button{padding-inline:10px}
+.scene .serial{font-size:9px}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+.rail .track,.steps button[aria-pressed=true]{background:#fff!important}
+.steps{background:#e8eeec}
+.language{background:#fafcfb!important}}
 .evidence .schematic{display:block;width:100%;height:auto;max-height:280px;margin:0 auto 7px}
 .schematic .schemwire{stroke:#2d454b;stroke-width:1.8;stroke-linecap:square}
 .schematic .ampbody{fill:#f5f8f9;stroke:#2f5265;stroke-width:1.8;stroke-linejoin:round}
 .schematic text{font:600 13px ui-monospace,Menlo,monospace;fill:#253c42}
-.schematic .unitname{font-size:12px}.schematic .pinsign{font:700 15px system-ui}
-.schematic .hot{stroke:#00786d;stroke-width:2.4}.schematic text.hot{stroke:none;fill:#006b61}
-.schematic .passive{stroke:#637378;stroke-width:1.8}.schematic text.passive{stroke:none;fill:#526166}
+.schematic .unitname{font-size:12px}
+.schematic .pinsign{font:700 15px system-ui}
+.schematic .hot{stroke:#00786d;stroke-width:2.4}
+.schematic text.hot{stroke:none;fill:#006b61}
+.schematic .passive{stroke:#637378;stroke-width:1.8}
+.schematic text.passive{stroke:none;fill:#526166}
 .schematic .subtext{font:13px system-ui;fill:#506266}
-.evidence figcaption span{min-width:0}.recordtools{display:flex;justify-content:flex-end;margin-bottom:4px}
+.evidence figcaption span{min-width:0}
+.recordtools{display:flex;margin-bottom:4px}
 .recordtools button{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:13px;color:#215764}
-.recordtools{justify-content:space-between;align-items:center}.recordtools .icon{width:17px;height:17px}.recordscroll{overflow-x:auto;overscroll-behavior-x:contain;max-width:100%}
-.recordpaper[data-zoom=true]{min-width:850px}.recordpaper small{font-variant-numeric:tabular-nums}
-.scenefoot #viewtype{max-width:calc(100% - 98px);line-height:1.25}
-.labcopy .equation{line-height:1.5;overflow-wrap:break-word}.bench .labtabs{flex-wrap:wrap}
-@media(max-width:650px){.evidence .schematic{max-height:none}.storysvg{max-height:210px}.recordscroll:focus-visible{outline:2px solid #1e7081;outline-offset:1px}}
-@media(prefers-reduced-motion:reduce){.evidence *,.viz *{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-#story{scroll-margin-top:68px}
-.steps{position:relative;isolation:isolate}.steps button{z-index:1;position:relative}
+.recordtools{justify-content:space-between;align-items:center}
+.recordtools .icon{width:17px;height:17px}
+.recordscroll{overflow-x:auto;overscroll-behavior-x:contain;max-width:100%}
+.recordpaper[data-zoom=true]{min-width:850px}
+.recordpaper small{font-variant-numeric:tabular-nums}
+.scenefoot #viewtype{line-height:1.25}
+.labcopy .equation{overflow-wrap:break-word}
+.bench .labtabs{flex-wrap:wrap}
+@media(max-width:650px){
+.evidence .schematic{max-height:none}
+.storysvg{max-height:210px}
+.recordscroll:focus-visible{outline:2px solid #1e7081;outline-offset:1px}}
+@media(prefers-reduced-motion:reduce){
+.evidence *,.viz *{animation:none!important;transition:none!important}
+html{scroll-behavior:auto}}
+.steps{position:relative;isolation:isolate}
+.steps button{z-index:1;position:relative}
 .steps.moving button[aria-pressed=true]{background:transparent;box-shadow:none}
-.step-ink{position:absolute;border-radius:inherit;z-index:0;background:white;box-shadow:0 1px 3px #1e39311c;transform-origin:left center;pointer-events:none}
+.step-ink{position:absolute;border-radius:inherit;z-index:0;transform-origin:left center;pointer-events:none}
 .labgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"words plot" "caveat plot";align-items:start;column-gap:36px;row-gap:8px}
-.labcopy{grid-area:words}.labplot{grid-area:plot;align-self:center}
+.labcopy{grid-area:words}
+.labplot{grid-area:plot;align-self:center}
 .labgrid>.boundary{grid-area:caveat;color:#526265;font-size:14px;line-height:1.55}
-.labcopy .equation{margin:12px 0 0;line-height:1.45}.substitution{color:#284c55;font-variant-numeric:tabular-nums;margin:8px 0 0}
-.substitution span,.substitution strong{display:block}.substitution span{font-size:14px;color:#536a6f}.substitution strong{font-size:16px;font-weight:560}
+.labcopy .equation{margin:12px 0 0;line-height:1.45}
+.substitution{color:#284c55;font-variant-numeric:tabular-nums;margin:8px 0 0}
+.substitution span,.substitution strong{display:block}
+.substitution span{font-size:14px;color:#536a6f}
+.substitution strong{font-size:16px;font-weight:560}
 #journey{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1160px;padding-block:12px 22px;border-top:1px solid var(--hair)}
 .journey-position{color:#526466;font-size:14px;font-variant-numeric:tabular-nums}
 #journey button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 2px 4px 8px;color:#15685b;font-weight:640}
-#journey .icon{width:17px;height:17px}.steps button{min-height:44px}
-@media(max-width:720px){.labgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"words" "plot" "caveat";row-gap:14px}.labcopy p,.labplot p{font-size:16px}.labcopy .equation{font-size:18px}.engineering .detail{padding-bottom:15px}.engineering{margin-bottom:0}}
-@media(max-width:650px){.story .answer{font-size:16px;line-height:1.58}.evidence{margin-top:18px}.evidence figcaption{font-size:13px}.story{padding-block:24px 22px}}
-@media(prefers-reduced-motion:reduce){.labgrid,.rail .track,.studio,.lang-menu,.steps *{animation:none!important;transition:none!important}}
+#journey .icon{width:17px;height:17px}
+.steps button{min-height:44px}
+@media(max-width:720px){
+.labgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"words" "plot" "caveat";row-gap:14px}
+.labcopy p,.labplot p{font-size:16px}
+.labcopy .equation{font-size:18px}
+.engineering .detail{padding-bottom:15px}
+.engineering{margin-bottom:0}}
+@media(max-width:650px){
+.story .answer{font-size:16px;line-height:1.58}
+.evidence{margin-top:18px}
+.evidence figcaption{font-size:13px}
+.story{padding-block:24px 22px}}
+@media(prefers-reduced-motion:reduce){
+.labgrid,.rail .track,.lang-menu,.steps *{animation:none!important;transition:none!important}
+.studio{animation:none!important}}
 #langMenu button[aria-checked=false]{color:#213c40;font-weight:580;opacity:1}
 .railfacts,.railfacts dt,.railfacts dd,.routes{margin:0;padding:0}
 .railfacts .railrow dt,.sweepkeys{color:var(--accent);font-weight:620}
@@ -132,13 +481,124 @@ body,.mast,.detail,.resulthead{background:var(--sheet)}body{letter-spacing:0}.ma
 .sweepkeys,.routehead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .sweepkeys,.routehead small,.calc-caption{font-size:13px;line-height:1.45}
 .calc-caption{display:block;margin-top:5px;color:#405b60}
-.routes{list-style:none}.routes li{border-top:1px solid #c7d2d5;padding:12px 0}
-.routes li:last-child{padding-bottom:0}.routehead strong{font-size:16px;color:#214e72}
-.routehead small{color:#445b69}.routepair{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:6px 0 2px}
-.routepair b{font-size:15px;font-weight:630}.routepair>span{color:#476578}
+.routes{list-style:none}
+.routes li{border-top:1px solid #c7d2d5;padding:12px 0}
+.routes li:last-child{padding-bottom:0}
+.routehead strong{font-size:16px;color:#214e72}
+.routehead small{color:#445b69}
+.routepair{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:6px 0 2px}
+.routepair b{font-size:15px;font-weight:630}
+.routepair>span{color:#476578}
 .route-to{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .labplot .routes p{font-size:14px;line-height:1.5;color:#3c515a;margin:3px 0 0}
-@media(max-width:720px){.labplot .routes p{font-size:15px}.routes li{padding:12px 0}.routehead{flex-wrap:wrap;row-gap:2px}}
+@media(max-width:720px){
+.labplot .routes p{font-size:15px}
+.routes li{padding:12px 0}
+.routehead{flex-wrap:wrap;row-gap:2px}}
+html,body{color:var(--ink);letter-spacing:var(--tracking)}
+.mast{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid rgba(29,29,31,.08)}
+.mastin{height:var(--mast-height)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.mast{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+}
+.langctl .language{background:#f0f3f2;border:1px solid var(--hair);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#langMenu{background:#fafbfa}
+#story{scroll-margin-top:calc(var(--mast-height) + 10px)}
+.studio,.studio[data-tone=overview]{--ground:var(--stage);--light-at:66% 48%;background:radial-gradient(ellipse at var(--light-at),rgba(255,255,255,.065),transparent 48%,rgba(0,0,0,.22)),var(--ground);box-shadow:inset 0 -1px 0 rgba(255,255,255,.07);transition:background-color 360ms var(--ease)}
+.studio[data-tone=D1]{--ground:#37312d}
+.studio[data-tone=U1]{--ground:#233938}
+.studio[data-tone=J3]{--ground:#26353c}
+.studio[data-tone=J4]{--ground:#303342}
+.viz[data-closeup=true]{--edge:linear-gradient(90deg,transparent,#000 12%,#000 94%,transparent)}
+.viz[data-closeup=true] canvas,.viz[data-closeup=true] #wires,.viz[data-closeup=true] #fallback{-webkit-mask-image:var(--edge);mask-image:var(--edge)}
+.spot{background:#283334;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.spot{background:rgba(32,45,47,.82);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+}
+.spot[aria-pressed=true]{background:white;color:#18332f;border-color:white;box-shadow:0 3px 12px #142a2840;-webkit-backdrop-filter:none;backdrop-filter:none}
+.railwrap,.studio[data-tone]+.railwrap{background:var(--surface);border-color:var(--hair)}
+.rail button,.rail .track{border-radius:var(--track-radius)}
+.rail .track,.studio[data-tone]+.railwrap .track,.steps button[aria-pressed=true],.step-ink{background:white;box-shadow:var(--lift)}
+.rail button:focus:not(:focus-visible){outline:none}
+.rail button:focus-visible{outline:2px solid #197898;outline-offset:-2px}
+.labplot{border-radius:var(--panel-radius);border:1px solid rgba(25,55,50,.08);padding:22px 24px;background:var(--surface)}
+.bit{border-radius:var(--bit-radius)}
+.meter,.meter .fill{border-radius:var(--pill);overflow:hidden}
+.bench{--accent:var(--analog);color:var(--ink)}
+.bench[data-part="D1"]{--accent:var(--gold)}
+.bench[data-part="J4"]{--accent:var(--digital)}
+.story h2,.detail h2,.bench h2,.resulthead h1{color:var(--ink)}
+.story .answer,.labcopy p,.resulthead>p:last-child{color:var(--muted)}
+.evidence figcaption{color:#586165}
+.footer{color:var(--quiet)}
+.copy h1,.resulthead h1,.story h2,.detail h2,.bench h2,.serial,.station,.bench .index{letter-spacing:var(--tracking)}
+#stat,.labplot .big,.dechead strong{letter-spacing:var(--tracking);font-variant-numeric:tabular-nums}
+.plotband{background:var(--surface)}
+.plotblock{--accent:var(--analog)}
+.scenefoot #viewtype{max-width:calc(100% - 104px)}
+.lightcmd,.tools button,.mast nav button,.langctl .language,.outline{transition:transform 160ms var(--ease),background 200ms ease,box-shadow 220ms ease,color 200ms ease}
+.lightcmd:active,.tools button:active,.mast nav button:active,.langctl .language:active,.outline:active{transform:scale(.975)}
+.engineering summary{border-radius:9px;padding-inline:8px;transition:background 180ms ease}
+.engineering summary:after{content:"";width:15px;height:15px;flex:none;margin:0 3px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:transform 240ms var(--ease)}
+.engineering[open] summary:after{content:"";transform:rotate(45deg)}
+@media(hover:hover){
+.engineering summary:hover{background:var(--surface)}
+.lightcmd:hover{background:#fff;box-shadow:0 0 14px rgba(225,244,238,.18)}}
+@media(prefers-reduced-motion:no-preference){
+.engineering[open] > :not(summary){animation:details-in 220ms var(--ease) both}
+  @keyframes details-in{
+from{opacity:.25;transform:translateY(5px)}
+to{opacity:1;transform:none}}
+.sample-halo{animation:sample-breathe 2.5s ease-in-out 2}
+  @keyframes sample-breathe{
+50%{opacity:.45}}
+}
+#sample,.labplot input[type=range]{--pct:0%;--range-track:linear-gradient(to right,var(--accent,var(--analog)) var(--pct),#d6dcda var(--pct));appearance:none;-webkit-appearance:none;background:transparent;display:block;height:44px;width:100%;padding:0;cursor:pointer}
+/* Keep the two engines' pseudo-elements separate: an unknown selector invalidates its rule. */
+#sample::-webkit-slider-runnable-track,.labplot input[type=range]::-webkit-slider-runnable-track{height:4px;border:0;border-radius:var(--pill);background:var(--range-track)}
+#sample::-webkit-slider-thumb,.labplot input[type=range]::-webkit-slider-thumb{box-sizing:border-box;appearance:none;-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:white;border:1px solid rgba(0,0,0,.08);box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform 160ms var(--ease)}
+@media(hover:hover){
+#sample:hover::-webkit-slider-thumb,.labplot input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.08)}}
+#sample:active::-webkit-slider-thumb,.labplot input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}
+#sample::-moz-range-track,.labplot input[type=range]::-moz-range-track{height:4px;border:0;border-radius:var(--pill);background:var(--range-track)}
+#sample::-moz-range-thumb,.labplot input[type=range]::-moz-range-thumb{box-sizing:border-box;appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:white;border:1px solid rgba(0,0,0,.08);box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform 160ms var(--ease)}
+@media(hover:hover){
+#sample:hover::-moz-range-thumb,.labplot input[type=range]:hover::-moz-range-thumb{transform:scale(1.08)}}
+#sample:active::-moz-range-thumb,.labplot input[type=range]:active::-moz-range-thumb{transform:scale(1.08)}
+@media(min-width:651px){
+.scene{grid-template-rows:minmax(0,1fr) 50px}
+.copy{grid-area:1/1;align-self:center;padding-bottom:0}
+.viz{grid-area:1/2/3/3}
+.scenefoot{position:static;grid-area:2/1/3/3;z-index:4;align-self:center}
+}
+@media(min-width:951px){
+.story{padding-block:32px 34px}}
+@media(min-width:951px) and (max-height:820px){
+.scene{height:clamp(330px,44vh,404px)}
+.copy h1,.copy h1.overview,.copy h1:not(.overview){font-size:40px;margin:8px 0}
+.copy p{font-size:16px}
+.lightcmd{margin-top:12px}
+.evidence .schematic{max-height:212px}
+.storysvg{max-height:188px}
+.recordpaper .storysvg{max-height:146px}
+}
+@media(max-width:720px){
+.labplot{padding:18px 16px}}
+@media(max-width:650px){
+:root{--track-radius:17px;--mast-height:54px}
+.studio,.studio[data-tone=overview]{--light-at:50% 62%}
+.viz[data-closeup=true]{--edge:linear-gradient(0deg,transparent,#000 10%,#000 92%,transparent)}
+.scenefoot{height:auto;min-height:44px;padding-block:3px 6px;gap:10px}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+.mast,#langMenu,.langctl .language{background:white!important}
+.mast,#langMenu,.lightcmd,.spot,.tools button,.language,.rail .track{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.spot{background:#263939!important;color:white!important}
+.spot[aria-pressed=true]{background:white!important;color:#19352d!important}
+}
+@media(prefers-reduced-motion:reduce){
+.lightcmd:active,.tools button:active,.mast nav button:active,.langctl .language:active,.outline:active{transform:none}
+.engineering summary:after{transition:none}}
 </style></head><body>
 <header class="mast"><div class="inner mastin"><a class="identity" href="#overview"><i data-icon="Activity"></i><span>光电实验图谱</span></a><nav aria-label="视图"><button id="boardTab" aria-pressed="true">电路导览</button><button id="dataTab" aria-pressed="false">实测数据</button></nav><div id="language" class="langctl">
   <button id="langToggle" class="language" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Language / 语言"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 0 0 20 15 15 0 0 0 0-20z"/></svg><span aria-hidden="true" id="langValue">EN</span></button>
@@ -337,26 +797,46 @@ for(let [k,b,hw,hh] of active){
  r.path.setAttribute('d',nodes.map((v,i)=>(i?'L':'M')+v.x.toFixed(1)+' '+v.y.toFixed(1)).join(' '));r.path.setAttribute('stroke',colors[r.k]);r.path.setAttribute('stroke-width',on?'1.8':'1');r.path.setAttribute('opacity',on?.77:.07);
  r.pulse.style.display=on?'':'none';if(on){let p=polySample(nodes,(elapsed/2.6+i*.23)%1);r.pulse.setAttribute('cx',p.x);r.pulse.setAttribute('cy',p.y)}}
  if(ui.motion||moving)invalidate()}
-function resizeBoard(){boxW=field.clientWidth;boxH=field.clientHeight;invalidate()} if(window.ResizeObserver)new ResizeObserver(resizeBoard).observe(field);else window.addEventListener("resize",resizeBoard);resizeBoard();
+// A single frame can receive notifications from three independent layout islands.
+const layoutJobs=new Set();let layoutFrame=0;
+function enqueueLayout(job){
+  layoutJobs.add(job);if(layoutFrame)return;
+  layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;const jobs=[...layoutJobs];layoutJobs.clear();for(const fn of jobs)fn()});
+}
+function watchSize(el,job){
+  const queue=()=>enqueueLayout(job);
+  if(window.ResizeObserver)new ResizeObserver(queue).observe(el);
+  else window.addEventListener('resize',queue);
+}
+function rangeFill(el){
+  const min=Number(el.min)||0,max=Number(el.max)||100;
+  el.style.setProperty('--pct',100*(Number(el.value)-min)/(max-min||1)+'%');
+}
+function resizeBoard(){boxW=field.clientWidth;boxH=field.clientHeight;invalidate()} watchSize(field,resizeBoard);resizeBoard();
 if(window.IntersectionObserver)new IntersectionObserver(([e])=>{ui.visible=e.isIntersecting;last=0;invalidate()}).observe(field);
 document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&ui.decodeTimer){stopDecode();if(ui.section==='board'&&ui.id==='J4')renderPhase(false)}invalidate()});
-function renderChart(){let f=ui.mode==='freq',xv=f?MEAS.freq:MEAS.power,yv=f?MEAS.amp:MEAS.volts,w=Math.min(820,Math.max(270,$('chart').clientWidth)),h=w<420?248:298,L=39,R=w-16,T=30,B=h-41,x=z=>L+z/2*(R-L),y=z=>B-z/(f?240:5)*(B-T),g=S('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':f?'J3 幅频实测曲线':'J3 输出电压与光功率实测点'});
+let chartWidth=-1;function renderChart(){chartWidth=$('chart').clientWidth;let f=ui.mode==='freq',xv=f?MEAS.freq:MEAS.power,yv=f?MEAS.amp:MEAS.volts,w=Math.min(820,Math.max(270,$('chart').clientWidth)),h=w<420?248:298,L=39,R=w-16,T=30,B=h-41,x=z=>L+z/2*(R-L),y=z=>B-z/(f?240:5)*(B-T),g=S('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':f?'J3 幅频实测曲线':'J3 输出电压与光功率实测点'});
  const path=(d,c,width=1,dash='')=>g.append(S('path',{d,fill:'none',stroke:c,'stroke-width':width,'stroke-dasharray':dash}));const text=(xx,yy,msg,anchor='start')=>{let e=S('text',{x:xx,y:yy,fill:'#43554d','font-size':12.5,'text-anchor':anchor});e.textContent=msg;g.append(e)};
- for(let n of (f?[0,50,100,150,200]:[0,1,2,3,4,5])){path('M'+L+' '+y(n)+'H'+R,'#d5dcd8');text(L-8,y(n)+4,n,'end')}
+ if(f){
+   const defs=S('defs'),fade=S('linearGradient',{id:'frequency-fill',x1:0,y1:0,x2:0,y2:1,gradientUnits:'objectBoundingBox'});
+   fade.append(S('stop',{offset:'0%', 'stop-color':'#09705b','stop-opacity':.10}),S('stop',{offset:'100%', 'stop-color':'#09705b','stop-opacity':0}));defs.append(fade);g.append(defs);
+   g.append(S('path',{d:'M'+x(xv[0])+' '+B+' '+xv.map((n,i)=>'L'+x(n)+' '+y(yv[i])).join(' ')+' L'+x(xv[xv.length-1])+' '+B+'Z',fill:'url(#frequency-fill)','aria-hidden':'true','pointer-events':'none'}));
+ }
+ for(let n of (f?[0,50,100,150,200]:[0,1,2,3,4,5])){path('M'+L+' '+y(n)+'H'+R,'#e4e8e6');text(L-8,y(n)+4,n,'end')}
  for(let n of [0,.5,1,1.5,2])text(x(n),B+17,n,'middle');
  text(L,T-13,f?'J3 幅度 / mV p-p':'J3 电压 / V');text(R,h-2,f?'调制频率 / MHz':'光功率 / mW','end');
  path(f?xv.map((z,i)=>(i?'L':'M')+x(z)+' '+y(yv[i])).join(' '):'M'+x(0)+' '+y(MEAS.intercept)+'L'+x(1.92)+' '+y(MEAS.slope*1.92+MEAS.intercept),f?'#458f7e':'#34619b',2,f?'':'6 4');
  if(f&&ui.guides){let xx=x(MEAS.crossing),yy=y(MEAS.threshold);path('M'+L+' '+yy+'H'+xx+'V'+B,'#78857e',1,'4 3');text(xx+8,yy-13,'−3 dB')}
  xv.forEach((v,i)=>{g.append(S('circle',{cx:x(v),cy:y(yv[i]),r:4,fill:'#09705b',stroke:'white','stroke-width':1.2}));let hit=S('circle',{cx:x(v),cy:y(yv[i]),r:10,fill:'transparent','data-i':i});g.append(hit)});
- let i=ui.sample;g.append(S('circle',{cx:x(xv[i]),cy:y(yv[i]),r:7.5,stroke:'#9e691e','stroke-width':2,fill:'none','pointer-events':'none'}));
+ let i=ui.sample;g.append(S('circle',{class:'sample-halo',cx:x(xv[i]),cy:y(yv[i]),r:10.5,fill:'#a37325','fill-opacity':.14,'pointer-events':'none','aria-hidden':'true'}));g.append(S('circle',{cx:x(xv[i]),cy:y(yv[i]),r:7.5,stroke:'#9e691e','stroke-width':2,fill:'none','pointer-events':'none'}));
  if(f&&ui.guides){let xx=x(MEAS.crossing),yy=y(MEAS.threshold);g.append(S('path',{d:'M'+xx+' '+(yy-5)+'l5 5-5 5-5-5z',fill:'#245d9e',stroke:'white','pointer-events':'none'}))}
  $('chart').replaceChildren(g);$('plotTitle').textContent=f?'幅度随调制频率的变化':'输出电压随光功率的变化';$('scope').textContent=f?'17 个实测点 · 线性插值':'10 个实测点 · 最小二乘拟合';$('stat').textContent=f?MEAS.crossing.toFixed(2)+' MHz':MEAS.slope.toFixed(2)+' V/mW';
  $('definition').textContent=f?'光源到示波器的 −3 dB 点':'本次光路的拟合斜率';$('method').textContent=f?'圆点为实测；菱形是 0.80 与 0.90 MHz 之间的 −3 dB 插值点。此结果包含光源和示波器。':'圆点为实测，虚线为线性拟合，R² = '+MEAS.r2.toFixed(4)+'。斜率描述这次光路，不是光电二极管的绝对响应度。';
- $('point').textContent=xv[i]+(f?' MHz · ':' mW · ')+yv[i]+(f?' mV p-p':' V');$('sample').value=i;$('sample').max=xv.length-1;$('sample').value=i;$('guides').hidden=!f;$('guides').textContent=ui.guides?'隐藏 −3 dB 辅助线':'显示 −3 dB 辅助线';$('guides').setAttribute('aria-pressed',String(ui.guides));$('freq').setAttribute('aria-pressed',String(f));$('power').setAttribute('aria-pressed',String(!f))}
+ $('point').textContent=xv[i]+(f?' MHz · ':' mW · ')+yv[i]+(f?' mV p-p':' V');$('sample').value=i;$('sample').max=xv.length-1;$('sample').value=i;rangeFill($('sample'));$('guides').hidden=!f;$('guides').textContent=ui.guides?'隐藏 −3 dB 辅助线':'显示 −3 dB 辅助线';$('guides').setAttribute('aria-pressed',String(ui.guides));$('freq').setAttribute('aria-pressed',String(f));$('power').setAttribute('aria-pressed',String(!f))}
 $('chart').onclick=e=>{if(e.target.hasAttribute('data-i')){ui.sample=+e.target.dataset.i;renderChart()}};$('sample').oninput=e=>{ui.sample=+e.target.value;renderChart()};$('guides').onclick=()=>{ui.guides=!ui.guides;renderChart()};for(const k of ['freq','power'])$(k).onclick=()=>{ui.mode=k;ui.sample=0;renderChart();enter($('chart'))};
-$('toJ3').onclick=()=>select('J3');if(window.ResizeObserver)new ResizeObserver(()=>{if(ui.section==='data')renderChart()}).observe($('chart'));else window.addEventListener('resize',()=>{if(ui.section==='data')renderChart()});
+$('toJ3').onclick=()=>select('J3');watchSize($('chart'),()=>{if(ui.section==='data'&&$('chart').clientWidth!==chartWidth)renderChart()});
 setMotion(ui.motion);select('overview',false);// Translate presentation nodes only. Model positions, samples and player state stay intact.
-const terms = {"光电实验图谱": "Optics Lab", "视图": "Views", "电路导览": "Guide", "实测数据": "Results", "三维电路展台": "Interactive circuit exhibit", "电路板旋转视图": "Rotatable circuit board", "S5973 前端电路板的斜俯视实物模型": "Oblique view of the S5973 front-end board model", "器件定位图": "Board view", "恢复当前视角": "Reset this view", "暂停动线": "Pause signal flow", "播放动线": "Play signal flow", "选择模块": "Select a circuit module", "激光下的板上响应": "Laser measurements at J3", "在模拟输出 J3，分别改变光功率和调制频率。": "Two measurements at the analog output: a power sweep and a modulation-frequency sweep.", "频率": "Frequency", "功率": "Power", "实测记录": "Measured sample", "返回 J3": "Back to J3", "S5973 · 光电跨阻前端的设计与实验验证": "S5973 · Optical front-end design and validation", "蔡骏": "Jun Cai", "全板": "Board", "光电探测": "Detector", "跨阻缓冲": "Amplifier", "模拟输出": "Scope", "数字读出": "Computer", "光电读出前端": "Optical front end", "从光电流到模拟电压，再到电脑上可以读取的数字。": "Follow light from the photodiode to an oscilloscope trace or a digital reading on a computer.", "从光输入开始": "Follow the light", "系统结构": "SYSTEM ARCHITECTURE", "两种读法，同一个前端。": "One front end, two outputs.", "光电流经过跨阻放大和缓冲后分成两路。一路保留为模拟电压，另一路在板上完成模数转换。": "The TIA converts current to voltage. Its buffer feeds both the analog monitor and the on-board ADC.", "光变成电流": "Light into current", "光落在感光面上，D1 产生光生电流。": "Light striking the active area of D1 generates photocurrent.", "跟随电流到 U1": "Follow the current", "输入节点": "INPUT NODE", "收集的是电流。": "The detector delivers current.", "D1 的阴极接 PD_IN，阳极与外壳接地。光电流的变化由下一级跨阻放大器读出。": "The cathode connects to PD_IN; the anode and case are grounded. The next stage reads changes in photocurrent.", "电流变成电压": "Current into voltage", "第一通道完成跨阻转换，第二通道将同一电压送往两条支路。": "The first amplifier converts current to voltage. The second buffers that voltage for both readout paths.", "沿模拟支路到 J3": "Take the analog path", "增益与补偿": "GAIN AND COMPENSATION", "这是低频下按 R1 = 3.3 kΩ 计算的跨阻增益幅值。与 R1 并联的 C3 = 33 pF 提供反馈补偿。": "This nominal low-frequency gain follows from R1 = 3.3 kΩ. C3 = 33 pF sits in parallel with R1 for feedback compensation.", "电压直达示波器": "Voltage to the scope", "缓冲输出经 R6 到 J3。观察激光调制时的模拟电压，不经过 ADC。": "J3 monitors the buffered output through R6. This analog path bypasses the ADC.", "查看激光实测": "See the measurements", "模拟观察支路": "ANALOG MONITOR", "同一份电压，直接观察。": "A direct view of the voltage.", "主信号仍继续送往 ADC 输入网络。J3 是并行观察支路，不能把光源到示波器的 −3 dB 点当作 PCB 独立带宽。": "J3 is a parallel monitor: the ADC input is still driven. A source-to-scope sweep does not isolate the bandwidth of the board.", "在电脑上读出光": "Codes to the computer", "ADS7883 输出 12 位码，经 U4 的数据线传到 J4，再由 RP2040 经 USB 送到电脑。": "U3 produces a 12-bit code. Its serial data passes through U4 to J4, then through the RP2040 to the computer over USB.", "播放一帧拆码": "Decode a frame", "一帧真实记录": "ONE RECORDED FRAME", "从 0x0CC4 到电压。": "From 0x0CC4 to volts.", "ADC 逐次比较得到 12 位码。下面拆开的是一次实际读到的 16 位 SPI 帧；换算采用 5.000 V 参考。": "The ADC resolves 12 bits by successive approximation. This example uses a recorded 16-bit SPI frame and assumes a 5.000 V reference.", "模拟电压": "Analog voltage", "J3 · 示波器": "J3 · Oscilloscope", "数字采样": "Digital samples", "入射光": "Light", "Pin 1 · 阴极　 /　 Pin 2 · 外壳　 /　 Pin 3 · 阳极": "Pin 1 · Cathode   /   Pin 2 · Case   /   Pin 3 · Anode", "示波器端读取的是电压，不是光生电流。": "The scope measures voltage here, not photodiode current.", "原始帧": "Raw frame", "有效位": "Data bits", "十进制": "Code", "电压": "Volts", "16 位帧的首尾各有 2 位填充，中间 12 位是有效数据。": "Two padding bits flank each end of the frame. The middle 12 carry the ADC code.", "右移 2 位，再取低 12 位：D = (raw >> 2) & 0x0FFF。": "Shift right by 2, then keep 12 bits: D = (raw >> 2) & 0x0FFF.", "512 + 256 + 32 + 16 + 1 = 817。": "512 + 256 + 32 + 16 + 1 = 817.", "817 × 5.000 V / 4096 ≈ 0.997 V。这是换算值，不是独立电压测量。": "817 × 5.000 V / 4096 ≈ 0.997 V. This is a conversion, not an independent voltage measurement.", "暂停拆码": "Pause decoding", "重播拆码": "Replay decoding", "播放拆码": "Play decoding", "重播一帧拆码": "Replay this frame", "金色虚线：时钟和片选从 J4 直达 U3。蓝色实线：ADC 数据经 U4 返回 J4。动线仅表示方向，不代表时钟速度。": "Gold dashes: clock and chip select go from J4 directly to U3. Solid blue: data returns through U4 to J4. Motion shows direction, not clock speed.", "U4 · 电平转换": "U4 · Level shift", "三维展示模型 · 动线为功能示意": "3D model · Lines show signal flow, not PCB traces", "器件定位图 · 动线为功能示意": "Board view · Lines show signal flow, not PCB traces", "J3 幅频实测曲线": "Measured J3 amplitude versus frequency", "J3 输出电压与光功率实测点": "Measured J3 voltage versus optical power", "J3 幅度 / mV p-p": "J3 amplitude / mV p-p", "J3 电压 / V": "J3 voltage / V", "调制频率 / MHz": "Modulation frequency / MHz", "光功率 / mW": "Optical power / mW", "幅度随调制频率的变化": "Amplitude vs. frequency", "输出电压随光功率的变化": "Voltage vs. optical power", "17 个实测点 · 线性插值": "17 MEASUREMENTS · INTERPOLATION", "10 个实测点 · 最小二乘拟合": "10 MEASUREMENTS · LINEAR FIT", "光源到示波器的 −3 dB 点": "Source-to-scope −3 dB point", "本次光路的拟合斜率": "Fitted slope for this optical setup", "圆点为实测；菱形是 0.80 与 0.90 MHz 之间的 −3 dB 插值点。此结果包含光源和示波器。": "Circles are measurements. The diamond marks the −3 dB crossing between 0.80 and 0.90 MHz. The source and scope are part of this measurement.", "隐藏 −3 dB 辅助线": "Hide −3 dB guides", "显示 −3 dB 辅助线": "Show −3 dB guides", "D1 光电探测": "D1 photodetector", "U1 跨阻缓冲": "U1 transimpedance amplifier and buffer", "J3 模拟输出": "J3 analog output", "J4 数字读出": "J4 digital readout", "光的读出实验": "Reading light", "一束光照在板上，示波器能看见它的变化，电脑也能留下数字记录。": "One beam, two ways to read it: a voltage on an oscilloscope and a series of numbers on a computer.", "光怎样产生电流？": "How does light make current?", "一个光子可以产生一对载流子。真正形成信号的，是被结区电场分开、收集起来的电荷。": "A photon can free a pair of charge carriers. The junction field separates them, so charge flows through the external circuit.", "怎样把电流读出来？": "How do we read a current?", "放大器用反馈电流平衡光电流。为达到平衡而改变的输出电压，就是我们要读的信号。": "The amplifier sends current back through a resistor to balance the photocurrent. The voltage it takes to do this is our signal.", "光变快时，还跟得上吗？": "Can the signal keep up?", "让激光强度周期性变化，在 J3 观察电压。对比不同调制频率，就能看出整条测量链何时开始跟不上。": "Modulate the laser and watch the voltage at J3. Repeating the test at different frequencies shows when the measured response starts to fade.", "电脑收到的是什么？": "What reaches the computer?", "传过 USB 的不是模拟电压，而是代表电压的一串数字。": "The USB cable does not carry the analog voltage. It carries numbers that represent successive voltage samples.", "电路细节与计算": "Circuit details and calculations", "怎样验证这块板？": "How did the board respond?", "改变光功率，观察输出电压；改变调制频率，观察信号幅度。这是两次不同的实验。": "Two separate experiments: change the optical power to test the voltage response, then change the modulation frequency to test how quickly the system responds.", "系统导览": "Guide"};
+const terms = {"光电实验图谱": "Optics Lab", "视图": "Views", "电路导览": "Guide", "实测数据": "Results", "三维电路展台": "Interactive circuit exhibit", "电路板旋转视图": "Rotatable circuit board", "S5973 前端电路板的斜俯视实物模型": "Oblique view of the S5973 front-end board model", "器件定位图": "Board view", "恢复当前视角": "Reset this view", "暂停动线": "Pause signal flow", "播放动线": "Play signal flow", "选择模块": "Select a circuit module", "激光下的板上响应": "Laser measurements at J3", "在模拟输出 J3，分别改变光功率和调制频率。": "Two measurements at the analog output: a power sweep and a modulation-frequency sweep.", "频率": "Frequency", "功率": "Power", "实测记录": "Measured sample", "返回 J3": "Back to J3", "S5973 · 光电跨阻前端的设计与实验验证": "S5973 · Optical front-end design and validation", "蔡骏": "Jun Cai", "全板": "Board", "光电探测": "Detector", "跨阻缓冲": "Amplifier", "模拟输出": "Scope", "数字读出": "Computer", "光电读出前端": "Optical front end", "从光电流到模拟电压，再到电脑上可以读取的数字。": "Follow light from the photodiode to an oscilloscope trace or a digital reading on a computer.", "从光输入开始": "Follow the light", "系统结构": "SYSTEM ARCHITECTURE", "两种读法，同一个前端。": "One front end, two outputs.", "光电流经过跨阻放大和缓冲后分成两路。一路保留为模拟电压，另一路在板上完成模数转换。": "The TIA converts current to voltage. Its buffer feeds both the analog monitor and the on-board ADC.", "光变成电流": "Light into current", "光落在感光面上，D1 产生光生电流。": "Light striking the active area of D1 generates photocurrent.", "跟随电流到 U1": "Follow the current", "输入节点": "INPUT NODE", "收集的是电流。": "The detector delivers current.", "D1 的阴极接 PD_IN，阳极与外壳接地。光电流的变化由下一级跨阻放大器读出。": "The cathode connects to PD_IN; the anode and case are grounded. The next stage reads changes in photocurrent.", "电流变成电压": "Current into voltage", "第一通道完成跨阻转换，第二通道将同一电压送往两条支路。": "The first amplifier converts current to voltage. The second buffers that voltage for both readout paths.", "沿模拟支路到 J3": "Take the analog path", "增益与补偿": "GAIN AND COMPENSATION", "这是低频下按 R1 = 3.3 kΩ 计算的跨阻增益幅值。与 R1 并联的 C3 = 33 pF 提供反馈补偿。": "This nominal low-frequency gain follows from R1 = 3.3 kΩ. C3 = 33 pF sits in parallel with R1 for feedback compensation.", "电压直达示波器": "Voltage to the scope", "缓冲输出经 R6 到 J3。观察激光调制时的模拟电压，不经过 ADC。": "J3 monitors the buffered output through R6. This analog path bypasses the ADC.", "查看激光实测": "See the measurements", "模拟观察支路": "ANALOG MONITOR", "同一份电压，直接观察。": "A direct view of the voltage.", "主信号仍继续送往 ADC 输入网络。J3 是并行观察支路，不能把光源到示波器的 −3 dB 点当作 PCB 独立带宽。": "J3 is a parallel monitor: the ADC input is still driven. A source-to-scope sweep does not isolate the bandwidth of the board.", "在电脑上读出光": "Codes to the computer", "ADS7883 输出 12 位码，经 U4 的数据线传到 J4，再由 RP2040 经 USB 送到电脑。": "U3 produces a 12-bit code. Its serial data passes through U4 to J4, then through the RP2040 to the computer over USB.", "播放一帧拆码": "Decode a frame", "一帧真实记录": "ONE RECORDED FRAME", "从 0x0CC4 到电压。": "From 0x0CC4 to volts.", "ADC 逐次比较得到 12 位码。下面拆开的是一次实际读到的 16 位 SPI 帧；换算采用 5.000 V 参考。": "The ADC resolves 12 bits by successive approximation. This example uses a recorded 16-bit SPI frame and assumes a 5.000 V reference.", "模拟电压": "Analog voltage", "J3 · 示波器": "J3 · Oscilloscope", "数字采样": "Digital samples", "入射光": "Light", "Pin 1 · 阴极　 /　 Pin 2 · 外壳　 /　 Pin 3 · 阳极": "Pin 1 · Cathode   /   Pin 2 · Case   /   Pin 3 · Anode", "示波器端读取的是电压，不是光生电流。": "The scope measures voltage here, not photodiode current.", "原始帧": "Raw frame", "有效位": "Data bits", "十进制": "Code", "电压": "Volts", "16 位帧的首尾各有 2 位填充，中间 12 位是有效数据。": "Two padding bits flank each end of the frame. The middle 12 carry the ADC code.", "右移 2 位，再取低 12 位：D = (raw >> 2) & 0x0FFF。": "Shift right by 2, then keep 12 bits: D = (raw >> 2) & 0x0FFF.", "512 + 256 + 32 + 16 + 1 = 817。": "512 + 256 + 32 + 16 + 1 = 817.", "817 × 5.000 V / 4096 ≈ 0.997 V。这是换算值，不是独立电压测量。": "817 × 5.000 V / 4096 ≈ 0.997 V. This is a conversion, not an independent voltage measurement.", "暂停拆码": "Pause decoding", "重播拆码": "Replay decoding", "播放拆码": "Play decoding", "重播一帧拆码": "Replay this frame", "金色虚线：时钟和片选从 J4 直达 U3。蓝色实线：ADC 数据经 U4 返回 J4。动线仅表示方向，不代表时钟速度。": "Gold dashes: clock and chip select go from J4 directly to U3. Solid blue: data returns through U4 to J4. Motion shows direction, not clock speed.", "U4 · 电平转换": "U4 · Level shift", "三维模型 · 可拖动旋转 · 动线为功能示意": "3D model · Drag to rotate · Lines show signal flow, not PCB traces", "器件定位图 · 动线为功能示意": "Board view · Lines show signal flow, not PCB traces", "J3 幅频实测曲线": "Measured J3 amplitude versus frequency", "J3 输出电压与光功率实测点": "Measured J3 voltage versus optical power", "J3 幅度 / mV p-p": "J3 amplitude / mV p-p", "J3 电压 / V": "J3 voltage / V", "调制频率 / MHz": "Modulation frequency / MHz", "光功率 / mW": "Optical power / mW", "幅度随调制频率的变化": "Amplitude vs. frequency", "输出电压随光功率的变化": "Voltage vs. optical power", "17 个实测点 · 线性插值": "17 MEASUREMENTS · INTERPOLATION", "10 个实测点 · 最小二乘拟合": "10 MEASUREMENTS · LINEAR FIT", "光源到示波器的 −3 dB 点": "Source-to-scope −3 dB point", "本次光路的拟合斜率": "Fitted slope for this optical setup", "圆点为实测；菱形是 0.80 与 0.90 MHz 之间的 −3 dB 插值点。此结果包含光源和示波器。": "Circles are measurements. The diamond marks the −3 dB crossing between 0.80 and 0.90 MHz. The source and scope are part of this measurement.", "隐藏 −3 dB 辅助线": "Hide −3 dB guides", "显示 −3 dB 辅助线": "Show −3 dB guides", "D1 光电探测": "D1 photodetector", "U1 跨阻缓冲": "U1 transimpedance amplifier and buffer", "J3 模拟输出": "J3 analog output", "J4 数字读出": "J4 digital readout", "光的读出实验": "Reading light", "一束光照在板上，示波器能看见它的变化，电脑也能留下数字记录。": "One beam, two ways to read it: a voltage on an oscilloscope and a series of numbers on a computer.", "光怎样产生电流？": "How does light make current?", "一个光子可以产生一对载流子。真正形成信号的，是被结区电场分开、收集起来的电荷。": "A photon can free a pair of charge carriers. The junction field separates them, so charge flows through the external circuit.", "怎样把电流读出来？": "How do we read a current?", "放大器用反馈电流平衡光电流。为达到平衡而改变的输出电压，就是我们要读的信号。": "The amplifier sends current back through a resistor to balance the photocurrent. The voltage it takes to do this is our signal.", "光变快时，还跟得上吗？": "Can the signal keep up?", "让激光强度周期性变化，在 J3 观察电压。对比不同调制频率，就能看出整条测量链何时开始跟不上。": "Modulate the laser and watch the voltage at J3. Repeating the test at different frequencies shows when the measured response starts to fade.", "电脑收到的是什么？": "What reaches the computer?", "传过 USB 的不是模拟电压，而是代表电压的一串数字。": "The USB cable does not carry the analog voltage. It carries numbers that represent successive voltage samples.", "电路细节与计算": "Circuit details and calculations", "怎样验证这块板？": "How did the board respond?", "改变光功率，观察输出电压；改变调制频率，观察信号幅度。这是两次不同的实验。": "Two separate experiments: change the optical power to test the voltage response, then change the modulation frequency to test how quickly the system responds.", "系统导览": "Guide"};
 let locale = 'en';
 const originals = new WeakMap();
 function en(text) {
@@ -447,7 +927,7 @@ async function sdk(){
 async function mount(){
  const [T,{GLTFLoader},{RoomEnvironment}]=await sdk();
  const canvas=$('sceneCanvas'), r=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
- r.setPixelRatio(Math.min(devicePixelRatio,1.65));r.setClearColor(0x203b40,0);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.91;
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0x203b40,0);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.91;
  r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true;
  const bytes=Uint8Array.from(atob($('modelblob').textContent.trim()),c=>c.charCodeAt(0));
  const buffer=pako.ungzip(bytes).buffer;
@@ -456,6 +936,7 @@ async function mount(){
  scene.environment=env.texture;scene.environmentIntensity=.74;room.dispose();pm.dispose();scene.add(board);
  function light(color,power,pos){let l=new T.DirectionalLight(color,power);l.position.fromArray(pos);l.target.position.set(.04,0,-.02);scene.add(l,l.target);return l}
  const key=light(0xfff6e7,2.0,[-.008,.09,.045]);light(0xd0e5ff,.7,[.10,.06,-.1]);
+ light(0xeef6ff,.42,[-.06,.04,-.09]).castShadow=false;
  key.castShadow=true;Object.assign(key.shadow.camera,{left:-.067,right:.067,top:.063,bottom:-.063,near:.001,far:.24});key.shadow.mapSize.set(2048,2048);key.shadow.normalBias=.000024;key.shadow.bias=-.000015;key.shadow.camera.updateProjectionMatrix();
  board.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material.map)o.material.map.anisotropy=Math.min(6,r.capabilities.getMaxAnisotropy())}});
  // The solder mask receives component shadows; casting onto itself causes moire at close range.
@@ -464,11 +945,18 @@ async function mount(){
  const poses={overview:[40,3,-21,.32,.68,100],D1:[35,3,-17,.09,.92,51],U1:[47,3,-15,.31,.98,62],J3:[44,4,-32,-.30,.58,61],J4:[62,4,-12,.48,.71,54]};
  let dest=[...poses[ui.id]],now=[...dest],dirty=true,W=0,H=0,start=null;
  const world=Object.fromEntries(Object.entries(LOC).map(([k,a])=>[k,new T.Vector3(...a).multiplyScalar(.001)])),scratch=new T.Vector3(),target=new T.Vector3();
+ let introStart=null;
+ let introPending=ui.id==='overview'&&!ui.reduce&&ui.motion;
  const cam={
-  select(id){dest=[...poses[id]];dirty=true;invalidate()},
+  select(id){introPending=false;dest=[...poses[id]];dirty=true;invalidate()},
   step(dt,w,h){let changed=dirty||w!==W||h!==H,more=false;if(w!==W||h!==H){W=w;H=h;r.setSize(w,h,false)}
+   if(introPending){
+     const stamp=performance.now();if(introStart===null)introStart=stamp;
+     const t=ui.reduce||!ui.motion?1:Math.min(1,(stamp-introStart)/600);
+     now[3]=dest[3]+.05*(1-t)*(1-t)*(1-t);introPending=t<1;more=introPending;changed=true;
+   }
    const k=ui.reduce?1:1-Math.exp(-7.8*dt);
-   for(let i=0;i<6;i++){const delta=dest[i]-now[i];if(Math.abs(delta)>.00012){now[i]+=k*delta;more=true;changed=true}else if(now[i]!==dest[i]){now[i]=dest[i];changed=true}}
+   for(let i=0;i<6;i++){if(i===3&&introPending)continue;const delta=dest[i]-now[i];if(Math.abs(delta)>.00012){now[i]+=k*delta;more=true;changed=true}else if(now[i]!==dest[i]){now[i]=dest[i];changed=true}}
    if(changed){const [cx,cy,cz,yaw,elev,span]=now;let ratio=w/h,width=Math.max(span,span*.47*ratio)*.001,height=width/ratio;
     camera.left=-width/2;camera.right=width/2;camera.top=height/2;camera.bottom=-height/2;camera.updateProjectionMatrix();
     target.set(cx*.001,cy*.001,cz*.001);camera.position.set(Math.sin(yaw)*Math.cos(elev),Math.sin(elev),Math.cos(yaw)*Math.cos(elev)).multiplyScalar(.19).add(target);camera.lookAt(target);camera.updateMatrixWorld();r.render(scene,camera);dirty=false;
@@ -476,7 +964,7 @@ async function mount(){
    return more},
   project(){return Object.fromEntries(Object.entries(world).map(([k,v])=>{scratch.copy(v).project(camera);return [k,{x:(scratch.x+1)*W*.5,y:(1-scratch.y)*H*.5}]}))}
  };
- const viz=$('viz');function orbit(dx,dy){dest[3]=Math.max(-1.15,Math.min(1.15,dest[3]+dx));dest[4]=Math.max(.33,Math.min(1.35,dest[4]+dy));dirty=true;invalidate()}
+ const viz=$('viz');function orbit(dx,dy){introPending=false;dest[3]=Math.max(-1.15,Math.min(1.15,dest[3]+dx));dest[4]=Math.max(.33,Math.min(1.35,dest[4]+dy));dirty=true;invalidate()}
  viz.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button!==0)return;start={x:e.clientX,y:e.clientY,id:e.pointerId,locked:false}});
  viz.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;let dx=e.clientX-start.x,dy=e.clientY-start.y;if(!start.locked){if(Math.abs(dx)+Math.abs(dy)<5)return;if(e.pointerType==='touch'&&Math.abs(dy)>Math.abs(dx)){start=null;return}start.locked=true;viz.setPointerCapture(e.pointerId);viz.classList.add('drag')}
   orbit(-dx*.006,dy*.004);start.x=e.clientX;start.y=e.clientY});
@@ -484,7 +972,7 @@ async function mount(){
  viz.addEventListener('keydown',e=>{if(e.target!==viz)return;let dirs={ArrowLeft:[.13,0],ArrowRight:[-.13,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]};if(dirs[e.key]){e.preventDefault();orbit(...dirs[e.key])}else if(e.key==='Home'){e.preventDefault();cam.select(ui.id)}});
  function fallback(){ui.cam=null;viz.classList.remove('ready');$('reset').hidden=true;$('viewtype').textContent='器件定位图 · 动线为功能示意';invalidate()}
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
- ui.cam=cam;cam.step(.016,viz.clientWidth||800,viz.clientHeight||400);viz.classList.add('ready');$('reset').hidden=false;$('viewtype').textContent='三维展示模型 · 动线为功能示意';invalidate();
+ ui.cam=cam;cam.step(.016,viz.clientWidth||800,viz.clientHeight||400);viz.classList.add('ready');$('reset').hidden=false;$('viewtype').textContent='三维模型 · 可拖动旋转 · 动线为功能示意';invalidate();
 }
 mount().catch(err=>{console.info('Using offline board view:',err.message);$('viewtype').textContent='器件定位图 · 动线为功能示意';invalidate()});
 </script>
@@ -495,7 +983,7 @@ mount().catch(err=>{console.info('Using offline board view:',err.message);$('vie
   const slider=(name,id,min,max,v)=>'<div class="readback"><label for="labRange">'+name+'</label><output id="labIn"></output></div><input id="labRange" type="range" min="'+min+'" max="'+max+'" value="'+v+'" data-calc="'+id+'"><div class="big" id="labOut"></div>';
   const copy=(title,desc,eq,note)=>'<h3>'+title+'</h3><p>'+desc+'</p><p class="equation">'+eq+'</p><p class="boundary">'+note+'</p>';
   function calc(key){
-    const v=knobs[key],photo=key==='D1';
+    const v=knobs[key],photo=key==='D1';rangeFill(document.getElementById('labRange'));
     document.getElementById('labIn').textContent=v+(photo?' µW':' µA');
     const e=document.getElementById('substitution');
     if(e){const label=photo?t('At 780 nm','在 780 nm 下'):t('Change above the bias','相对偏置的变化');
@@ -708,10 +1196,10 @@ mount().catch(err=>{console.info('Using offline board view:',err.message);$('vie
       const headings=[local(...s.title)];if(id==='U1')headings.push(local('Why add a buffer?','为什么还要加一级缓冲？'));
       measures.set(key,[measure(box.querySelector('h2'),headings),measure(box.querySelector('.answer'),s.body.map(v=>local(...v)))]);
     }
-    const [title,body]=measures.get(key);box.querySelector('h2').style.minHeight=title;box.querySelector('.answer').style.minHeight=body;
+    const [title,body]=measures.get(key);const h=box.querySelector('h2'),p=box.querySelector('.answer');if(h.style.minHeight!==title)h.style.minHeight=title;if(p.style.minHeight!==body)p.style.minHeight=body;
   }
-  const layoutWatch=new ResizeObserver(stabilize);layoutWatch.observe(story);
-  window.renderVisitor=(reset=false)=>{render(reset);stabilize()};window.renderVisitor();
+  watchSize(story,stabilize);
+  window.renderVisitor=(reset=false)=>{render(reset);enqueueLayout(stabilize)};window.renderVisitor();
 })();
 </script><script>(() => {
   const ids=['overview','D1','U1','J3','J4'];
@@ -747,7 +1235,7 @@ mount().catch(err=>{console.info('Using offline board view:',err.message);$('vie
 })();
 </script><script>(() => {
   const ids=['overview','D1','U1','J3','J4'];
-  const names=[['Board','整板'],['Detector','光电管'],['Amplifier','放大器'],['Analog output','模拟输出'],['Digital readout','数字读出'],['Results','实测数据']];
+  const names=[['Board',shots[0].nav],['Detector',shots[1].nav],['Amplifier',shots[2].nav],['Analog output',shots[3].nav],['Digital readout',shots[4].nav],['Results','实测数据']];
   const nav=document.getElementById('journey'),story=document.getElementById('story');
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.updateJourney=()=>{
